@@ -80,7 +80,6 @@
     else if (e.key === 'End') go(slides.length - 1);
     else if (e.key === 'g' || e.key === 'G') toggleIndex();
     else if (e.key === 'p' || e.key === 'P') openPresenter();
-    else if (e.key === 'v' || e.key === 'V') toggleVideo();
     else if (e.key === 'Escape') { idx.classList.remove('open'); if (typeof toggleVideo === 'function') toggleVideo(false); }
     else if (e.key === 'f' || e.key === 'F') {
       document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
@@ -272,7 +271,6 @@
   // ---- vídeo de reserva (V) ----
   const vid = document.getElementById('vid'), vidEl = document.getElementById('vidEl');
   function toggleVideo(force) {
-    if (!vidEl.querySelector('source')) return; // versão publicada sem vídeo
     const open = typeof force === 'boolean' ? force : !vid.classList.contains('open');
     vid.classList.toggle('open', open);
     if (open) { idx.classList.remove('open'); vidEl.currentTime = 0; vidEl.play().catch(() => {}); } else { vidEl.pause(); }

@@ -174,9 +174,15 @@ body.sys .pill.plan { color: var(--muted); }
   pointer-events: none; z-index: 5;
 }
 body:not(.sys) .slide::before, body.sys[data-mode="dark"] .slide::before {
-  background-image: url("assets/favicon.png"), url("assets/logo-unijui-branca.png");
+  background-image: url("assets/favicon-escuro.png"), url("assets/logo-unijui-branca.png");
 }
 
 /* seletores do topo ocultos (os atalhos de teclado continuam: F, G, P, V, T, D) */
 #tools { display: none !important; }
 #hint { display: none !important; }
+
+/* PDF no tema escuro: texto em gradiente vira contorno na impressão, então usa cor sólida */
+body.print:not(.sys) .grad { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #21b5b2; }
+
+.ring .n b span { font-size: inherit; color: inherit; }
+body.sys { --manual: #c2410c; }
