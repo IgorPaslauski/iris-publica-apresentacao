@@ -770,40 +770,26 @@ O projeto guarda outros órgãos também. Mas a análise e a validação têm Ij
 E trabalhar nesses dados trouxe o primeiro achado.</aside>
   </section>
 
-  <section class="slide" data-title="Achado 1 · o esforço esteve nos dados" data-part="3" data-sec="45">
+  <section class="slide" data-title="Achado 1 · o esforço esteve nos dados" data-part="3" data-sec="40">
     <div class="kicker r">Achado 1</div>
-    <h2 class="r" style="--d:.1s">O esforço esteve nos <span class="grad">dados</span>, não no modelo</h2>
-    <div class="grid g4" style="margin-top:56px; gap:22px">
-      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="17" data-dec="1">0</span><small>%</small></div><div class="lbl">dos processos com vencedor têm mais de um (259 de 1.521)</div></div>
-      <div class="card stat r" style="--d:.55s"><div class="big grad"><span data-count="23">0</span></div><div class="lbl">vencedores no processo com mais vencedores</div></div>
-      <div class="card stat r" style="--d:.7s"><div class="big grad"><span data-count="2.64" data-dec="2">0</span></div><div class="lbl">dimensões calculadas por processo, em média, de 8</div></div>
-      <div class="card stat r" style="--d:.85s"><div class="big grad"><span data-count="40.7" data-dec="1">0</span><small>%</small></div><div class="lbl">dos processos têm só uma dimensão calculada (2.001)</div></div>
+    <h2 class="r" style="--d:.1s">O difícil foi o <span class="grad">dado</span>, não a conta</h2>
+    <div class="grid g2" style="margin-top:56px; gap:28px">
+      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="40.7" data-dec="1">0</span><small>%</small></div><div class="lbl"><b style="color:var(--text)">Falta dado:</b> só dá para avaliar 1 das 8 dimensões</div></div>
+      <div class="card stat r" style="--d:.65s"><div class="big grad"><span data-count="17" data-dec="1">0</span><small>%</small></div><div class="lbl"><b style="color:var(--text)">Dado não é simples:</b> processos com mais de um vencedor</div></div>
     </div>
-    <p class="lead r" style="--d:1.3s; margin-top:28px">A resposta do sistema: declarar <b style="color:var(--text)">insufficient_data</b>, nunca estimar.</p>
-    <div class="srcnote r fade" style="--d:2s">Fonte: banco do projeto em 05/12/2026, órgão 50100 (4.922 processos, tcc-1.2). O artigo traz auditorias de cortes anteriores (ex.: 59,9% de itens de preço inválidos em contratados, 11/11), que mudaram com a base.</div>
-    <aside class="notes">O primeiro achado.
+    <p class="lead r" style="--d:1.2s; margin-top:44px">Por isso o sistema diz <b style="color:var(--text)">“não sei”</b> em vez de chutar.</p>
+    <div class="srcnote r fade" style="--d:1.8s">Fonte: banco do projeto em 05/12/2026, Prefeitura de Ijuí. 2.001 de 4.922 processos; 259 de 1.521 processos com vencedor.</div>
+    <aside class="notes">O primeiro achado é simples: o difícil não foi fazer a conta. Foi o dado.
 
-O maior esforço do trabalho não foi o modelo estatístico. Foram os dados.
+E ele tem dois problemas.
 
-Olha só, em Ijuí.
+Primeiro: falta dado. Em quarenta vírgula sete por cento dos processos de Ijuí, só dá para avaliar uma das oito dimensões.
 
-Dezessete por cento dos processos com vencedor têm mais de um vencedor. São duzentos e cinquenta e nove, de mil, quinhentos e vinte e um.
+Segundo: o dado não é simples. A gente imagina que cada licitação tem um vencedor. Mas dezessete por cento têm mais de um. E o sistema precisa tratar isso.
 
-Um deles tem vinte e três vencedores.
+Por isso, quando não há informação suficiente, o sistema diz que não sabe. Ele não chuta.
 
-E cada processo tem, em média, duas vírgula sessenta e quatro dimensões calculadas, de oito.
-
-Quarenta vírgula sete por cento têm só uma.
-
-E o que o sistema faz?
-
-Declara dados insuficientes.
-
-Ele nunca estima.
-
-Uma observação: o artigo traz auditorias de cortes anteriores, com outros números. Eles mudaram porque a base foi corrigida e cresceu. Cada um tem a sua data.
-
-E depois da auditoria, uma melhoria com ressalva.</aside>
+E uma melhoria de cobertura eu conto no próximo slide.</aside>
   </section>
 
   <section class="slide" data-title="Vínculo exato · um ganho com ressalva" data-part="3" data-sec="55">

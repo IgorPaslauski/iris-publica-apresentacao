@@ -181,7 +181,7 @@
     document.body.classList.toggle('sys', s === 'sistema');
     document.body.dataset.estilo = s;
     styleBtn.textContent = s === 'sistema' ? 'Estilo: Sistema' : 'Estilo: Neon';
-    store('iris-estilo', s); readColor();
+    store('iris-estilo-v2', s); readColor();
     if (announce) say(s === 'sistema' ? 'Estilo Sistema' : 'Estilo Neon');
   }
   function setMode(m, announce) {
@@ -193,7 +193,7 @@
   const q = new URLSearchParams(location.search);
   const qe = q.get('estilo'), qm = q.get('modo');
   setMode(qm === 'escuro' ? 'dark' : qm === 'claro' ? 'light' : (load('iris-modo') || 'light'), false);
-  setStyle(qe === 'neon' ? 'neon' : qe === 'sistema' ? 'sistema' : (load('iris-estilo') || 'sistema'), false);
+  setStyle(qe === 'neon' ? 'neon' : qe === 'sistema' ? 'sistema' : (load('iris-estilo-v2') || 'neon'), false);
   const toggleStyle = () => setStyle(document.body.dataset.estilo === 'sistema' ? 'neon' : 'sistema', true);
   const toggleMode = () => { if (document.body.classList.contains('sys')) setMode(document.body.dataset.mode === 'dark' ? 'light' : 'dark', true); };
   styleBtn.onclick = e => { e.stopPropagation(); e.currentTarget.blur(); toggleStyle(); };
