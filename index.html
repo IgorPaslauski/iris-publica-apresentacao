@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Íris Pública — Apresentação</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
+</head>
+<body>
+
+<div class="bg">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <canvas id="net"></canvas>
+</div>
+<!-- barra de progresso removida -->
+
+<main id="stage">
+  <section class="slide center" data-title="Abertura" data-part="0" data-sec="29">
+    <div class="r pop" style="--d:.1s"><div class="logo-pill"><img src="assets/logo.png" alt="Íris Pública"></div></div>
+    <h1 class="r" style="--d:.5s; margin-top:70px">Inteligência e <span class="grad">transparência</span><br>em contratações públicas</h1>
+    <div class="r" style="--d:.9s; margin-top:60px"><span class="tag">Trabalho de Conclusão de Curso · Ciência da Computação · UNIJUÍ · 2026</span></div>
+    <p class="small r" style="--d:1.2s; margin-top:36px; font-size:26px">Ígor Paslauski Pedroso de Oliveira · Orientador: Prof. Mauricio dos Santos Dessuy</p>
+  
+    <div class="tagrow r" style="--d:1.5s; justify-content:center; margin-top:44px"><span class="tag">reúne dados abertos</span><span class="tag">aponta comportamentos fora do padrão</span><span class="tag">explica cada sinal</span></div>
+    <aside class="notes">Bom dia!
+
+Hoje eu vou apresentar o Íris Pública.
+
+Meu Trabalho de Conclusão de Curso em Ciência da Computação, desenvolvido com a orientação do professor Maurício Dessuy.
+
+Mas afinal, o que é o Íris Pública?
+
+De forma simples, é uma plataforma que reúne dados abertos de contratações públicas.
+
+Ela utiliza análises estatísticas para identificar comportamentos fora do padrão.
+
+E o mais importante:
+
+Ela explica por que cada situação foi sinalizada.</aside>
+  </section>
+
+  <section class="slide" data-title="A lei manda publicar" data-part="1" data-sec="38">
+    <div class="kicker r">Ponto de partida</div>
+    <h2 class="r" style="--d:.1s">A lei manda <span class="grad">publicar</span></h2>
+    <div class="grid g3" style="margin-top:64px; gap:28px">
+      <div class="card feat r" style="--d:.4s"><div class="small" style="font-size:26px; font-weight:600">Lei 12.527 · 2011</div><h3 style="margin:12px 0 14px">Lei de Acesso à Informação</h3><p>Garante o direito de acessar informações públicas.</p></div>
+      <div class="card feat r" style="--d:.6s"><div class="small" style="font-size:26px; font-weight:600">Lei 14.133 · 2021</div><h3 style="margin:12px 0 14px">Nova Lei de Licitações</h3><p>Exige publicar licitações, contratos e a execução da despesa.</p></div>
+      <div class="card feat r" style="--d:.8s"><div class="small" style="font-size:26px; font-weight:600">Na prática</div><h3 style="margin:12px 0 14px">Dados abertos</h3><p>TCE-RS e PNCP já publicam em formato aberto.</p></div>
+    </div>
+    <p class="lead r" style="--d:1.3s; margin-top:54px">Então, está tudo público.</p>
+    <aside class="notes">Vamos começar com uma pergunta.
+
+Será que os dados públicos já resolvem o problema da transparência?
+
+Hoje, a lei obriga os órgãos públicos a publicar os seus dados.
+
+A Lei de Acesso à Informação, de dois mil e onze.
+
+E a Nova Lei de Licitações, de dois mil e vinte e um.
+
+Ela exige a publicação de licitações, contratos e da execução da despesa.
+
+E o Tribunal de Contas do Rio Grande do Sul e o Portal Nacional de Contratações Públicas já publicam em formato aberto.
+
+Então, está tudo público.
+
+Será?</aside>
+  </section>
+
+  <section class="slide" data-title="O problema" data-part="1" data-sec="38">
+    <div class="kicker r">O problema</div>
+    <h2 class="r" style="--d:.1s">Quatro fontes.<br>Quatro idiomas.</h2>
+    <div class="grid g4" style="margin-top:50px">
+      <div class="card src" data-step="1"><div class="ico"><i class="ic" data-ic="bank"></i></div><b>TCE-RS</b><span>licitações · empenhos · pagamentos · obras</span></div>
+      <div class="card src" data-step="2"><div class="ico"><i class="ic" data-ic="doc"></i></div><b>PNCP</b><span>contratações nacionais</span></div>
+      <div class="card src" data-step="3"><div class="ico"><i class="ic" data-ic="building"></i></div><b>Receita Federal</b><span>cadastro e sócios</span></div>
+      <div class="card src" data-step="4"><div class="ico"><i class="ic" data-ic="scale"></i></div><b>CGU</b><span>sanções CEIS / CNEP</span></div>
+    </div>
+  
+    <div class="grid g2" style="margin-top:34px; gap:24px">
+      <div class="card" data-step="5" style="padding:28px 34px"><span class="small">Pergunta simples 1</span><b style="display:block; font-size:34px; margin-top:6px; line-height:1.25">Esse preço é compatível com o que outros órgãos pagaram?</b></div>
+      <div class="card" data-step="6" style="padding:28px 34px"><span class="small">Pergunta simples 2</span><b style="display:block; font-size:34px; margin-top:6px; line-height:1.25">Quanto do que foi contratado já foi pago?</b></div>
+    </div>
+    <aside class="notes">Dado aberto não é dado útil: está tudo público, mas não está junto.
+
+Pensa em um único município.
+
+Quatro fontes. Quatro idiomas.
+
+[clique 1] O TCE-RS, o Tribunal de Contas do Estado, guarda as licitações, os empenhos, os pagamentos e as obras.
+
+[clique 2] O PNCP, o Portal Nacional, reúne as contratações do país inteiro.
+
+[clique 3] A Receita Federal guarda o cadastro das empresas, e os sócios.
+
+[clique 4] E a Controladoria-Geral da União guarda as sanções.
+
+Cada fonte com os seus identificadores. E com a sua periodicidade.
+
+Aí, perguntas simples ficam difíceis.
+
+[clique 5] Esse preço é compatível com o que outros órgãos pagaram?
+
+[clique 6] Quanto do que foi contratado já foi pago?
+
+Responder isso exige um trabalho enorme de integração.
+
+E foi isso que me levou à pergunta da pesquisa.</aside>
+  </section>
+
+  <section class="slide" data-title="Pergunta de pesquisa" data-part="1" data-sec="42">
+    <div class="kicker r">Pergunta de pesquisa</div>
+    <h2 class="r" style="--d:.1s; font-size:70px; max-width:1560px; line-height:1.12">É possível integrar dados abertos de contratações municipais e extrair <span class="grad">sinais explicáveis</span> de atipicidade?</h2>
+    <div class="grid g4" style="margin-top:64px; gap:24px">
+      <div class="card obj r" style="--d:.5s"><div class="letter grad">1</div><p>Pipeline reprodutível, com proveniência de cada dado</p></div>
+      <div class="card obj r" style="--d:.65s"><div class="letter grad">2</div><p>Escore multidimensional que declara a ausência de dados</p></div>
+      <div class="card obj r" style="--d:.8s"><div class="letter grad">3</div><p>Consulta em linguagem natural, sem LLM no banco</p></div>
+      <div class="card obj r" style="--d:.95s"><div class="letter grad">4</div><p>Avaliação técnica e validação manual dos sinais</p></div>
+    </div>
+    <aside class="notes">A pergunta que guiou o trabalho foi:
+
+É possível integrar dados abertos de contratações municipais?
+
+E extrair, a partir deles, sinais explicáveis de atipicidade?
+
+Para responder, eu defini quatro objetivos.
+
+Primeiro: criar uma coleta que possa ser repetida, e que guarde a origem de cada dado.
+
+Segundo: criar uma nota com várias dimensões, que diga claramente quando um dado não existe.
+
+Terceiro: permitir consultas em português, sem deixar o modelo de linguagem mexer direto no banco.
+
+E quarto: avaliar tudo isso, com testes técnicos e com validação manual.
+
+Mas antes, vamos ver o que já existe.
+
+E o que ainda falta.</aside>
+  </section>
+
+  <section class="slide" data-title="Trabalhos relacionados" data-part="1" data-sec="61">
+    <div class="kicker r">Trabalhos relacionados</div>
+    <h2 class="r" style="--d:.1s">Onde o Íris se <span class="grad">diferencia</span></h2>
+    <div class="grid g4" style="margin-top:56px; gap:24px">
+      <div class="card rel r" style="--d:.4s"><b class="name">Fazekas &amp; Kocsis</b><div class="does">Índices de risco e <i>red flags</i> em 2,8 mi de contratos europeus</div><div class="diff">Íris: escala municipal e nota explicada por dimensão</div></div>
+      <div class="card rel r" style="--d:.55s"><b class="name">Gallego et al.</b><div class="does">Aprendizado supervisionado em 2 mi de contratos colombianos</div><div class="diff">Íris: sem rótulos, com pesos declarados</div></div>
+      <div class="card rel r" style="--d:.7s"><b class="name">Serenata · Alice</b><div class="does">Robôs de controle: cota parlamentar e licitações federais</div><div class="diff">Íris: contratações municipais, para o cidadão</div></div>
+      <div class="card rel r" style="--d:.85s"><b class="name">Spider</b><div class="does">Texto para SQL: o modelo gera a consulta</div><div class="diff">Íris: plano validado, o modelo não gera SQL</div></div>
+    </div>
+    <aside class="notes">Eu não estou começando do zero.
+
+Existem trabalhos importantes nessa área.
+
+O primeiro é o de Fazekas e Kocsis.
+
+Eles criaram índices de risco, com sinais de alerta, em mais de dois milhões de contratos europeus.
+
+Eu aproveito essa ideia, mas em escala municipal. E explicando cada dimensão.
+
+O segundo é o de Gallego e colegas, na Colômbia.
+
+Eles usam aprendizado de máquina supervisionado.
+
+Só que isso exige casos já classificados como irregulares. E eu não tenho esses casos.
+
+Por isso, eu uso estatística robusta, com pesos declarados.
+
+O terceiro grupo: o robô Alice, da CGU, e a Serenata de Amor.
+
+Mas eles olham licitações federais e despesas parlamentares. Não contratações municipais.
+
+E o quarto: o Spider, de texto para SQL.
+
+Nele, o próprio modelo gera a consulta.
+
+Eu faço o contrário. O modelo não gera SQL.
+
+E é nessa lacuna que entra a minha proposta. Integrar, pontuar e explicar.
+
+Mas existe um princípio que atravessa todo o projeto.</aside>
+  </section>
+
+  <section class="slide center" data-title="Sinal, não acusação" data-part="1" data-sec="26">
+    <div class="kicker r">Princípio de projeto</div>
+    <h1 class="r" style="--d:.2s; font-size:140px"><span class="grad">Sinal</span> estatístico,<br>não <span class="strike">acusação.</span></h1>
+    <p class="lead r" style="--d:1s; margin-top:60px">Nota alta é um convite a olhar com atenção — nunca um veredito.</p>
+  
+    <div class="card r" style="--d:1.7s; margin-top:54px; max-width:1300px; padding:30px 40px"><span class="small">Exemplo</span><p style="font-size:32px; margin-top:6px; line-height:1.35">Pregão com um único participante é comum em serviços contínuos, como o transporte escolar.</p></div>
+    <aside class="notes">O Íris Pública não acusa ninguém.
+
+Ele produz um sinal estatístico.
+
+Uma nota alta quer dizer que o processo foge do padrão.
+
+Não quer dizer que houve irregularidade.
+
+Por exemplo: um pregão com um único participante é comum em serviços contínuos, como o transporte escolar.
+
+Então, o sistema pede atenção.
+
+Mas nunca dá um veredito.
+
+Com isso em mente, vamos ao método.</aside>
+  </section>
+
+  <section class="slide" data-title="Metodologia" data-part="2" data-sec="34">
+    <div class="kicker r">Metodologia</div>
+    <h2 class="r" style="--d:.1s">Pesquisa aplicada, <span class="grad">quantitativa</span></h2>
+    <div class="tagrow r" style="--d:.4s"><span class="tag">aplicada</span><span class="tag">exploratória</span><span class="tag">quantitativa</span><span class="tag">estudo de caso: Prefeitura de Ijuí/RS</span></div>
+    <div class="timeline">
+      <div class="tl r pop" style="--d:.6s"><div class="dot">1</div><b>Fontes</b><span>catalogadas e verificadas</span></div>
+      <div class="tl r pop" style="--d:.75s"><div class="dot">2</div><b>Ingestão</b><span>registro bruto + projeção</span></div>
+      <div class="tl r pop" style="--d:.9s"><div class="dot">3</div><b>Modelo</b><span>dimensões, pesos, limiares</span></div>
+      <div class="tl r pop" style="--d:1.05s"><div class="dot">4</div><b>Consulta</b><span>linguagem natural validada</span></div>
+      <div class="tl r pop" style="--d:1.2s"><div class="dot">5</div><b>Avaliação</b><span>testes e revisão humana</span></div>
+    </div>
+    <aside class="notes">A pesquisa é aplicada, exploratória e quantitativa.
+
+E o procedimento é um estudo de caso: a Prefeitura de Ijuí.
+
+Foram cinco etapas.
+
+Primeiro, o levantamento das fontes públicas.
+
+Segundo, a ingestão dos dados, guardando o registro bruto de cada um.
+
+Terceiro, a definição do modelo de nota.
+
+Quarto, a consulta em linguagem natural.
+
+E quinto, a avaliação, com testes e revisão humana.
+
+Todos os dados são públicos.
+
+E o código está no repositório. Então, qualquer pessoa pode reproduzir.
+
+Vamos à arquitetura.</aside>
+  </section>
+
+  <section class="slide" data-title="Arquitetura" data-part="2" data-sec="30">
+    <div class="kicker r">Arquitetura</div>
+    <h2 class="r" style="--d:.1s">Do dado bruto ao painel</h2>
+    <div class="flow">
+      <div class="node r pop" style="--d:.4s"><div class="ico"><i class="ic" data-ic="globe"></i></div><b>Fontes</b><span>TCE · PNCP · RFB · CGU</span></div>
+      <div class="link r fade" style="--d:.6s"></div>
+      <div class="node hl r pop" style="--d:.7s"><div class="ico"><i class="ic" data-ic="db"></i></div><b>PostgreSQL</b><span>registro bruto · pgvector</span></div>
+      <div class="link r fade" style="--d:.9s"></div>
+      <div class="node r pop" style="--d:1s"><div class="ico"><i class="ic" data-ic="code"></i></div><b>Analytics</b><span>Python · 8 dimensões</span></div>
+      <div class="link r fade" style="--d:1.2s"></div>
+      <div class="node r pop" style="--d:1.3s"><div class="ico"><i class="ic" data-ic="gear"></i></div><b>API</b><span>.NET 10 · grafo · assistente</span></div>
+      <div class="link r fade" style="--d:1.5s"></div>
+      <div class="node r pop" style="--d:1.6s"><div class="ico"><i class="ic" data-ic="chart"></i></div><b>Painel</b><span>React · ECharts</span></div>
+    </div>
+  
+    <div class="tagrow r" style="--d:1.9s; margin-top:54px"><span class="tag">cargas retomáveis, sem duplicar</span><span class="tag">o painel só exibe: não calcula nada</span><span class="tag">vetor acha texto parecido; não entra na nota</span><span class="tag">Docker Compose · GitHub Actions</span></div>
+    <aside class="notes">A arquitetura é um fluxo simples.
+
+Os dados chegam das fontes.
+
+E são guardados inteiros, em um banco PostgreSQL.
+
+O pgvector guarda o vetor do objeto do processo, para achar texto parecido.
+
+Número e contagem vêm de consulta estruturada. A similaridade não entra na nota.
+
+A calibração dessa busca usou um substituto, TF-IDF em corpus sintético. Recalibrar com os vetores reais ainda é pendência.
+
+Se a carga for repetida, nada é duplicado.
+
+Em cima disso, um serviço em Python calcula as notas.
+
+Uma API entrega os dados.
+
+E o painel, feito em React, só exibe.
+
+O painel não calcula nada.
+
+E como os dados entram nessa base?</aside>
+  </section>
+
+  <section class="slide" data-title="Pipeline de ingestão" data-part="2" data-sec="42">
+    <div class="kicker r">Engenharia de dados</div>
+    <h2 class="r" style="--d:.1s">Pipeline de <span class="grad">ingestão</span></h2>
+    <div class="flow" style="margin-top:46px">
+      <div class="node r pop" style="--d:.4s"><div class="ico"><i class="ic" data-ic="globe"></i></div><b>Download</b><span>cache em disco · arquivo .part atômico</span></div>
+      <div class="link r fade" style="--d:.55s"></div>
+      <div class="node r pop" style="--d:.65s"><div class="ico"><i class="ic" data-ic="doc"></i></div><b>Leitura em fluxo</b><span>retry com espera exponencial</span></div>
+      <div class="link r fade" style="--d:.8s"></div>
+      <div class="node hl r pop" style="--d:.9s"><div class="ico"><i class="ic" data-ic="db"></i></div><b>Registro bruto</b><span>source_records · jsonb + hash</span></div>
+      <div class="link r fade" style="--d:1.05s"></div>
+      <div class="node r pop" style="--d:1.15s"><div class="ico"><i class="ic" data-ic="gear"></i></div><b>Carga em lote</b><span>COPY de 10.000 · staging · upsert</span></div>
+      <div class="link r fade" style="--d:1.3s"></div>
+      <div class="node r pop" style="--d:1.4s"><div class="ico"><i class="ic" data-ic="layers"></i></div><b>Projeção</b><span>processos · itens · empenhos · pagamentos</span></div>
+    </div>
+    <div class="tagrow r" style="--d:1.7s; margin-top:50px"><span class="tag">10 famílias de dados do TCE-RS</span><span class="tag">cada linha: inserida · atualizada · inalterada</span><span class="tag">retomável por job e etapa</span><span class="tag">trava consultiva contra execução dupla</span><span class="tag">batimento a cada 30 s · abandono após 12 h</span></div>
+    <p class="small r" style="--d:2s; margin-top:24px">PNCP, obras, BrasilAPI e CGU entram por API, no mesmo registro bruto. O hash do conteúdo permite reimportar sem duplicar.</p>
+    <div class="srcnote r fade" style="--d:2.2s">Fonte: artigo, seção de coleta de dados (versão de 22/11/2026).</div>
+    <aside class="notes">Esse é o coração da engenharia de dados.
+
+O download é atômico. O arquivo é gravado como parcial, e só vira definitivo quando termina. Assim, uma queda de rede não deixa arquivo pela metade.
+
+A leitura é em fluxo, sem carregar tudo na memória. E, se a fonte falhar de forma transitória, há nova tentativa com espera exponencial.
+
+Cada registro vai inteiro para a tabela de registros brutos, em jsonb, com um hash do conteúdo.
+
+Depois, a carga em lote: dez mil linhas por vez, por uma área de preparação, e um upsert. Cada linha é contada como inserida, atualizada ou inalterada.
+
+E só então a projeção, para as tabelas de domínio.
+
+São dez famílias de dados do TCE. As outras fontes entram por API.
+
+Se o job cair, ele retoma da etapa em que parou. Uma trava impede duas execuções ao mesmo tempo. Um batimento a cada trinta segundos mostra que está vivo. E um job parado por mais de doze horas é marcado como abandonado.
+
+Resultado: reimportar é seguro.
+
+E o ganho disso é o tempo.</aside>
+  </section>
+
+  <section class="slide" data-title="De semanas para minutos" data-part="2" data-sec="44">
+    <div class="kicker r">Coleta de um município pequeno · Doutor Maurício Cardoso/RS</div>
+    <h2 class="r" style="--d:.1s">De semanas para <span class="grad">minutos</span></h2>
+    <div class="grid g2" style="margin-top:44px; gap:28px">
+      <div class="card r" style="--d:.4s; padding:36px 44px">
+        <div class="small" style="font-size:24px; font-weight:700">Manual, em planilha · estimado</div>
+        <div style="font-size:96px; font-weight:800; line-height:1.1; margin:6px 0 22px; color:#c2410c" class="num">120 – 240 h</div>
+        <div style="display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-top:1px solid var(--line); font-size:27px"><span style="color:var(--muted)">Financeiro: 3 a 6 h × 25 anos</span><b style="white-space:nowrap">75 – 150 h</b></div><div style="display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-top:1px solid var(--line); font-size:27px"><span style="color:var(--muted)">Licitações e contratos: 4 a 8 h × 11 anos</span><b style="white-space:nowrap">44 – 88 h</b></div>
+        <p class="small" style="margin-top:14px; font-size:22px">Por ano de dados: baixar, tratar, consolidar, ligar e conferir.</p>
+      </div>
+      <div class="card r" style="--d:.65s; padding:36px 44px">
+        <div class="small" style="font-size:24px; font-weight:700">Íris Pública, automático · medido</div>
+        <div style="font-size:96px; font-weight:800; line-height:1.1; margin:6px 0 22px; color:var(--brand, #4338ca)" class="num">19 – 46 min</div>
+        <div style="display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-top:1px solid var(--line); font-size:27px"><span style="color:var(--muted)">Sem a previdência</span><b style="white-space:nowrap">19 min</b></div><div style="display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-top:1px solid var(--line); font-size:27px"><span style="color:var(--muted)">Com a previdência</span><b style="white-space:nowrap">46 min</b></div>
+        <p class="small" style="margin-top:14px; font-size:22px">Reexecuções de 15/11/2026, com parte dos arquivos em cache.</p>
+      </div>
+    </div>
+    <p class="ratio r" style="--d:1.2s; margin-top:34px">De <b class="grad">150 a 750×</b> mais rápido.</p>
+
+    <div class="srcnote r fade" style="--d:2s">Fonte: artigo, órgão 66600. Manual não cronometrado. Ganho de tempo, não de correção.</div>
+    <aside class="notes">Quanto tempo leva para reunir os dados de um município?
+
+Aqui eu usei um município pequeno como referência, Doutor Maurício Cardoso. Não é Ijuí: foi nele que eu medi o tempo.
+
+O sistema levou dezenove minutos sem a previdência, e quarenta e seis com ela. Foram reexecuções, com parte dos arquivos já em cache.
+
+O tempo manual é estimativa minha. Para o financeiro, de três a seis horas por ano de dados, vezes vinte e cinco anos. Para licitações e contratos, de quatro a oito horas por ano, vezes onze anos. Em cada ano é preciso baixar, tratar, consolidar, ligar e conferir.
+
+Dá entre cento e vinte e duzentas e quarenta horas. Eu não cronometrei com ninguém.
+
+Então o sistema é de cento e cinquenta a setecentas e cinquenta vezes mais rápido.
+
+Mas atenção:
+
+O ganho é de tempo. Não é de correção.
+
+E esse tempo não inclui o desenvolvimento do sistema.
+
+Com os dados reunidos, vem a pergunta: como pontuar?</aside>
+  </section>
+
+  <section class="slide" data-title="Modelo de 8 dimensões" data-part="2" data-sec="35">
+    <div class="kicker r">Modelo de anomalia</div>
+    <h2 class="r" style="--d:.1s">8 dimensões, <span class="grad">1 nota</span></h2>
+    <div class="stack">
+      <div class="seg c1" style="--w:18%; --d:.5s"><b>Preço</b><span>0,18</span></div>
+      <div class="seg c2" style="--w:15%; --d:.6s"><b>Concorrência</b><span>0,15</span></div>
+      <div class="seg c3" style="--w:15%; --d:.7s"><b>Concentração</b><span>0,15</span></div>
+      <div class="seg c4" style="--w:12%; --d:.8s"><b>Ritmo</b><span>0,12</span></div>
+      <div class="seg c5" style="--w:15%; --d:.9s"><b>Execução</b><span>0,15</span></div>
+      <div class="seg c6" style="--w:10%; --d:1s"><b>Aditivos</b><span>0,10</span></div>
+      <div class="seg c7" style="--w:10%; --d:1.1s"><b>Sanção</b><span>0,10</span></div>
+      <div class="seg c8" style="--w:5%; --d:1.2s; padding:0 8px"><b>NF-e</b><span>0,05</span></div>
+    </div>
+    <div class="legend r fade" style="--d:1.6s">
+      <span><i class="c1"></i>Estruturais · 60%</span>
+      <span><i class="c5"></i>Cruzamento com outras fontes · 40%</span>
+    </div>
+    <p class="lead r" style="--d:1.9s; margin-top:44px">Média ponderada. Dimensão sem dados sai da conta e os pesos se renormalizam.</p>
+  
+    <p class="small r" style="--d:2.2s; margin-top:16px">Pesos: julgamento apoiado na literatura, não calibrados com casos confirmados.</p>
+    <aside class="notes">A nota tem oito dimensões.
+
+Quatro são estruturais, e somam sessenta por cento.
+
+Preço. Concorrência. Concentração. E ritmo recente.
+
+Outras quatro cruzam com fontes externas, e somam quarenta por cento.
+
+Execução. Aditivos. Sanção. E notas fiscais.
+
+A nota final é uma média ponderada.
+
+E se uma dimensão não puder ser calculada, ela sai da conta.
+
+Os pesos são reajustados.
+
+Um ponto de honestidade:
+
+Esses pesos são um julgamento meu, apoiado na literatura.
+
+Eles não foram calibrados com casos confirmados.
+
+Vamos ver isso em um caso real.</aside>
+  </section>
+
+  <section class="slide" data-title="Um processo explicado" data-part="2" data-sec="63">
+    <div class="kicker r">Um processo, explicado</div>
+    <div class="row" style="gap:110px; align-items:center">
+      <div>
+        <div class="gauge r pop" style="--d:.2s">
+          <svg viewBox="0 0 400 230">
+            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#22d3a5"/><stop offset=".6" stop-color="#f5b942"/><stop offset="1" stop-color="#ff6b6b"/></linearGradient></defs>
+            <path class="bgp" d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke-width="30" stroke-linecap="round"/>
+            <path class="fg" d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke-width="30" stroke-linecap="round"/>
+          </svg>
+          <div class="val"><b><span data-count="66.3" data-dec="1" data-sep=",">0</span></b><span>faixa observar</span></div>
+        </div>
+        <div class="r" style="--d:1s; margin-top:34px; display:flex; gap:16px; justify-content:center">
+          <span class="chip warn">Confiança média</span><span class="chip">5 de 8 dimensões</span>
+        </div>
+        <p class="small r" style="--d:1.2s; text-align:center; margin-top:18px">Pregão 82/2024 · transporte escolar · Ijuí/RS</p>
+      </div>
+      <div class="dims" style="flex:1">
+        <div class="dim r" style="--d:.7s"><div class="t"><span>Aditivos</span><span>100</span></div><div class="track"><div class="fill s" style="--w:100%"></div></div></div>
+        <div class="dim r" style="--d:.85s"><div class="t"><span>Concorrência</span><span>90</span></div><div class="track"><div class="fill s" style="--w:90%"></div></div></div>
+        <div class="dim r" style="--d:1s"><div class="t"><span>Ritmo recente</span><span>75</span></div><div class="track"><div class="fill s" style="--w:75%"></div></div></div>
+        <div class="dim r" style="--d:1.15s"><div class="t"><span>Execução</span><span>47,7</span></div><div class="track"><div class="fill s" style="--w:47.7%"></div></div></div>
+        <div class="dim r" style="--d:1.3s"><div class="t"><span>Concentração</span><span>31,5</span></div><div class="track"><div class="fill s" style="--w:31.5%"></div></div></div>
+        <div class="dim off r" style="--d:1.45s"><div class="t"><span>Preço · Sanção · NF-e</span><span>não calculadas</span></div><div class="track"></div></div>
+      </div>
+    </div>
+  
+    <p class="small r" style="--d:2.1s; margin-top:34px; text-align:center">(0,15 × 90 + 0,15 × 31,5 + 0,12 × 75 + 0,10 × 100 + 0,15 × 47,7) ÷ 0,67 = <b style="color:var(--text)">66,3</b> · contratado R$ 115 mil · 1 participante</p>
+    <div class="srcnote r fade" style="--d:2s">Fonte: ficha do processo 82/2024, Ijuí/RS, na plataforma; nota 66,3 reconferida em 05/12/2026 · pesos e confiança conforme modelo tcc-1.2.</div>
+    <aside class="notes">Esse é o pregão oitenta e dois, de dois mil e vinte e quatro.
+
+Transporte escolar, em Ijuí.
+
+Foram contratados cerca de cento e quinze mil reais.
+
+E teve um único participante.
+
+A nota é sessenta e seis vírgula três.
+
+Faixa observar. Com confiança média.
+
+Por quê?
+
+Porque cinco das oito dimensões foram calculadas.
+
+Concorrência, noventa.
+
+Execução, quarenta e sete vírgula sete.
+
+Concentração, trinta e um vírgula cinco.
+
+Ritmo recente, setenta e cinco.
+
+E aditivos, cem.
+
+Dá para refazer a conta.
+
+Quarenta e quatro vírgula quatro, dividido por zero vírgula sessenta e sete.
+
+Que é o peso efetivo.
+
+O resultado: sessenta e seis vírgula três.
+
+Um detalhe: esse mesmo processo já apareceu com setenta e um vírgula seis, quando a execução ainda não era calculada.
+
+O que mudou foi o vínculo exato entre empenho e licitação. Os indicadores foram recalculados depois.
+
+E a execução tem ressalva: o pago é cento e sessenta por cento do contratado. Mas o contrato teve oito aditivos, que o contratado original não inclui.
+
+E atenção:
+
+Isso quer dizer atípico. Não quer dizer irregular.
+
+E repare:
+
+O sistema também mostra o que ficou de fora.</aside>
+  </section>
+
+  <section class="slide" data-title="O que não foi calculado" data-part="2" data-sec="27">
+    <div class="kicker r">Honestidade semântica</div>
+    <h2 class="r" style="--d:.1s">O que <span class="grad">não</span> foi calculado<br>também é dito</h2>
+    <div class="grid states" style="margin-top:36px; gap:14px">
+      <div class="card status r" style="--d:.45s"><code>not_applicable</code><span>a etapa do processo não suporta o sinal</span></div>
+      <div class="card status r" style="--d:.55s"><code>insufficient_data</code><span>aplicável, mas amostra pequena</span></div>
+      <div class="card status r" style="--d:.65s"><code>source_unavailable</code><span>fonte ainda não carregada</span></div>
+      <div class="card status r" style="--d:.75s"><code>no_match</code><span>fonte tem dados, mas não cruzou</span></div>
+      <div class="card status r" style="--d:.85s; grid-column: 1 / -1"><code>invalid_data</code><span>o dado existe, mas é inválido — por exemplo, item sem preço utilizável</span></div>
+    </div>
+    <p class="lead r" style="--d:1.2s; margin-top:28px">O sexto estado, <b style="color:var(--text)">calculated</b>, é o que entra na nota. Ela vem com <b style="color:var(--text)">confiança da evidência</b>: muito baixa · baixa · média · alta.</p>
+  
+    <aside class="notes">Cada dimensão informa o seu próprio estado.
+
+São seis.
+
+Calculada. Essa entra na nota.
+
+Não aplicável.
+
+Dados insuficientes.
+
+Fonte indisponível.
+
+Sem cruzamento.
+
+E dados inválidos. O dado existe, mas não serve. Por exemplo, um item sem preço utilizável.
+
+Esses estados nunca se misturam. Ausência não vira zero.
+
+Além disso, toda nota vem com a confiança da evidência.
+
+Muito baixa. Baixa. Média. Ou alta.
+
+Então, nota alta com confiança baixa é um sinal frágil.
+
+Não é uma conclusão.
+
+Agora, vamos ver tudo isso nas telas do sistema.</aside>
+  </section>
+
+  <section class="slide" data-title="O painel" data-part="2" data-sec="30">
+    <div class="split">
+      <div>
+        <div class="kicker r">O painel</div>
+        <h2 class="r" style="--d:.1s">Visão do<br><span class="grad">município</span></h2>
+        <p class="lead r" style="--d:.5s; margin-top:28px; font-size:32px">Prefeitura de Ijuí · 4.922 processos · 4.853 com nota · 20 em atenção</p>
+        <p class="small r" style="--d:.7s; margin-top:16px">A captura ao lado soma todos os órgãos de Ijuí: 6.628 processos, 29 em atenção.</p>
+      </div>
+      <div class="shot tilt"><div class="bar"><i></i><i></i><i></i><em>iris-publica · painel</em></div><img src="assets/print-painel.png" alt="Painel"></div>
+    </div>
+  
+    <div class="srcnote r fade" style="--d:2s">Fonte: captura do painel de Ijuí/RS (todos os órgãos) em 05/12/2026; número e média conferidos na API na mesma data.</div>
+    <aside class="notes">Essa é a tela inicial. O painel do município.
+
+A amostra do trabalho é a Prefeitura de Ijuí, o órgão cinquenta mil e cem: quatro mil, novecentos e vinte e dois processos, quatro mil, oitocentos e cinquenta e três com nota, e vinte na faixa atenção, de setenta para cima.
+
+A captura que está na tela soma todos os órgãos de Ijuí. São seis mil, seiscentos e vinte e oito processos, e vinte e nove em atenção.
+
+Um detalhe de datas: o artigo mostra dezenove nessa faixa, que era o painel de três de novembro. Depois disso a base cresceu e foi recalculada. Eu uso o número atual aqui, e o do artigo quando falo do artigo.
+
+Repare no texto de apoio.
+
+Ele já diz que o indicador descreve um desvio estatístico.
+
+E que não é evidência de irregularidade.
+
+A partir daqui, dá para seguir as relações de um fornecedor em um grafo.</aside>
+  </section>
+
+  <section class="slide" data-title="Grafo de relacionamentos" data-part="2" data-sec="30">
+    <div class="split rev">
+      <div class="shot tilt2"><div class="bar"><i></i><i></i><i></i><em>grafo de relacionamentos · fornecedor</em></div><img src="assets/crop-grafo.png" alt="Grafo de relacionamentos" style="max-height:680px"></div>
+      <div>
+        <div class="kicker r">Grafo de relacionamentos</div>
+        <h2 class="r" style="--d:.1s">Quem se <span class="grad">liga</span> a quem</h2>
+        <div class="tagrow r" style="--d:.5s; margin-top:26px"><span class="tag">explorar</span><span class="tag">rastro do dinheiro</span><span class="tag">rede societária</span><span class="tag">investigação</span><span class="tag">comparar</span><span class="tag">qualidade</span></div>
+        <p class="lead r" style="--d:.8s; margin-top:30px; font-size:32px">Cada aresta traz a proveniência: <b style="color:var(--text)">direta</b>, <b style="color:var(--text)">derivada</b> ou <b style="color:var(--text)">ambígua</b>. As ambíguas ficam ocultas.</p>
+        <p class="small r" style="--d:1s; margin-top:16px">Nomes de pessoas físicas omitidos nesta captura.</p>
+      </div>
+    </div>
+    <div class="srcnote r fade" style="--d:2s">Fonte: captura em 05/12/2026 (fornecedor com 4 vitórias em Ijuí). Latência p95 do caminho com profundidade 2: 80 ms; profundidade 3: 261 ms (artigo).</div>
+    <aside class="notes">O grafo liga órgãos, processos, fornecedores e sócios.
+
+Existem seis modos de olhar. Explorar. Rastro do dinheiro. Rede societária. Investigação. Comparar. E qualidade.
+
+Cada aresta diz de onde vem. Direta, quando a fonte informa. Derivada, quando o sistema deduz por regra. Ou ambígua. E as ambíguas ficam ocultas, em vez de virarem uma ligação inventada.
+
+Nesta captura eu omiti os nomes dos sócios, porque são pessoas físicas.
+
+E o grafo não afirma nada. Ele mostra a relação. A leitura é de quem investiga.
+
+O caminho entre dois nós leva oitenta milissegundos, com profundidade dois. E duzentos e sessenta e um, com profundidade três.
+
+Mas, para achar processos de objeto parecido, existe outra ferramenta.</aside>
+  </section>
+
+  <section class="slide" data-title="Busca semântica" data-part="2" data-sec="35">
+    <div class="split">
+      <div>
+        <div class="kicker r">Busca semântica</div>
+        <h2 class="r" style="--d:.1s; font-size:62px">Processos de objeto <span class="grad">parecido</span></h2>
+        <div class="tagrow r" style="--d:.5s; margin-top:26px"><span class="tag">e5 multilíngue · 384 dim.</span><span class="tag">pgvector · HNSW · cosseno</span><span class="tag">piso 0,15</span></div>
+        <p class="lead r" style="--d:.8s; margin-top:22px; font-size:27px">Similaridade do <b style="color:var(--text)">texto</b>: não é o mesmo item, preço ou fornecedor, e não entra na nota.</p>
+        <div class="r" style="--d:1.1s; margin-top:18px; display:flex; gap:10px; flex-wrap:wrap"><span class="chip ok" style="font-size:22px; padding:8px 18px">vetores em 4.921 dos 4.922 processos</span><span class="chip warn" style="font-size:22px; padding:8px 18px">texto livre: exige provedor real</span></div>
+      </div>
+      <div class="shot tilt"><div class="bar"><i></i><i></i><i></i><em>processos com objeto semanticamente próximo</em></div><img src="assets/crop-similares.png" alt="Processos semelhantes" style="max-height:640px"></div>
+    </div>
+    <div class="srcnote r fade" style="--d:2s">Fonte: captura em 05/12/2026 (processo 654/2023, Ijuí: 98%, 96% e 93%); vetores consultados no banco na mesma data (órgão 50100: 4.921 de 4.922 processos). Piso calibrado com TF-IDF como substituto (artigo).</div>
+    <aside class="notes">A busca semântica encontra processos cujo objeto tem redação parecida.
+
+Cada objeto vira um vetor de trezentas e oitenta e quatro dimensões, com um modelo multilíngue, o e5 pequeno. O vetor fica no PostgreSQL, com pgvector e índice HNSW. A comparação é por cosseno.
+
+Aqui, a contratação emergencial de transporte escolar, de dois mil e vinte e três, tem como vizinhos mais próximos outros dois de transporte escolar, com noventa e oito e noventa e seis por cento.
+
+A tela avisa: é proximidade de texto. Não prova o mesmo item, nem o mesmo preço.
+
+E a similaridade não entra na nota.
+
+Duas ressalvas, que eu quero deixar claras.
+
+Primeira: os vetores reais existem para quatro mil, novecentos e vinte e um dos quatro mil, novecentos e vinte e dois processos de Ijuí.
+
+Segunda: a busca por texto livre precisa de um provedor de embeddings. No padrão do repositório, ele é um Stub, e a busca não é relevante. Eu não demonstro essa parte.
+
+E a calibração do piso usou um substituto, TF-IDF. Recalibrar com os vetores reais é pendência.</aside>
+  </section>
+
+  <section class="slide" data-title="Assistente em linguagem natural" data-part="2" data-sec="29">
+    <div class="split">
+      <div>
+        <div class="kicker r">Assistente em linguagem natural</div>
+        <h2 class="r" style="--d:.1s; font-size:58px">Pergunte.<br>O plano é <span class="grad">por regras</span>.<br>O LLM só redige.</h2>
+        <div class="deny">
+          <div class="r" style="--d:.55s"><i>✕</i>não planeja a consulta</div>
+          <div class="r" style="--d:.7s"><i>✕</i>não acessa o banco</div>
+          <div class="r" style="--d:.85s"><i>✕</i>não gera SQL nem inventa números</div>
+          <div class="r allow" style="--d:1s"><i>✓</i>padrão do repositório: Stub, sem modelo</div>
+        </div>
+      </div>
+      <div class="shot tilt"><div class="bar"><i></i><i></i><i></i><em>assistente</em></div><img src="assets/crop-assist.png" alt="Assistente"></div>
+    </div>
+  
+    <aside class="notes">No assistente, a pessoa pergunta em português.
+
+Por exemplo: quais modalidades têm mais processos?
+
+Na versão avaliada, quem interpreta e quem planeja são regras. Não é o modelo de linguagem.
+
+O plano é validado. A execução é determinística.
+
+O padrão do repositório é o Stub, que monta a frase sem modelo.
+
+Se o operador ligar o Ollama, o modelo só redige sobre fatos que o backend já calculou.
+
+Ele não acessa o banco. Não gera SQL. E não inventa números.
+
+A variante em que o modelo propõe o plano não está no código. Os critérios para isso não foram atingidos.
+
+Mas como a pergunta vira resposta, passo a passo?</aside>
+  </section>
+
+  <section class="slide" data-title="Do texto à resposta" data-part="2" data-sec="35">
+    <div class="kicker r">Assistente · arquitetura</div>
+    <h2 class="r" style="--d:.1s">Da pergunta à resposta, <span class="grad">sem SQL do modelo</span></h2>
+    <div class="flow" style="margin-top:46px">
+      <div class="node r pop" style="--d:.4s"><div class="ico"><i class="ic" data-ic="search"></i></div><b>Pergunta</b><span>português, no recorte do município</span></div>
+      <div class="link r fade" style="--d:.55s"></div>
+      <div class="node hl r pop" style="--d:.65s"><div class="ico"><i class="ic" data-ic="code"></i></div><b>Interpretar e planejar</b><span>regras · sem LLM</span></div>
+      <div class="link r fade" style="--d:.8s"></div>
+      <div class="node r pop" style="--d:.9s"><div class="ico"><i class="ic" data-ic="shield"></i></div><b>Validar</b><span>listas permitidas · escopo · privacidade</span></div>
+      <div class="link r fade" style="--d:1.05s"></div>
+      <div class="node r pop" style="--d:1.15s"><div class="ico"><i class="ic" data-ic="db"></i></div><b>Executar</b><span>consulta determinística</span></div>
+      <div class="link r fade" style="--d:1.3s"></div>
+      <div class="node r pop" style="--d:1.4s"><div class="ico"><i class="ic" data-ic="doc"></i></div><b>Redigir</b><span>Stub · LLM opcional (Ollama)</span></div>
+    </div>
+    <div class="tagrow r" style="--d:1.7s; margin-top:50px"><span class="tag">caminho rápido e caminho flexível</span><span class="tag">resposta traz cobertura e fontes</span><span class="tag">recusa perguntas fora do escopo</span></div>
+    <div class="r" style="--d:2s; margin-top:26px; display:flex; gap:14px; flex-wrap:wrap"><span class="chip ok">implementado: plano por regras</span><span class="chip warn">não implementado: LLM planejando a consulta</span></div>
+    <div class="srcnote r fade" style="--d:2.3s">Fonte: artigo e relatório de avaliação de 04/10/2026; provedor padrão conferido em 05/12/2026 (Stub).</div>
+    <aside class="notes">Esse é o caminho de uma pergunta.
+
+Entra o texto em português, dentro do recorte do município.
+
+Regras interpretam e planejam. Não há modelo de linguagem nessa etapa.
+
+O plano passa por um validador, com listas do que é permitido: quais entidades, quais filtros, qual escopo. Perguntas fora disso são recusadas.
+
+A execução é uma consulta determinística. Os números nascem aqui.
+
+E só no final entra a redação. No padrão, é um Stub, que monta a frase sem modelo. Se o operador ligar o Ollama, o modelo reescreve com os fatos já calculados.
+
+A resposta traz a cobertura e as fontes.
+
+E uma versão em que o modelo planeja a consulta não está no código. Os critérios de aceite não foram atingidos.
+
+Agora, vou mostrar o sistema funcionando.</aside>
+  </section>
+
+  <section class="slide" data-title="Demonstração" data-part="2" data-sec="88">
+    <div class="kicker r">Demonstração</div>
+    <h2 class="r" style="--d:.1s">Ao vivo: do dado à <span class="grad">explicação</span></h2>
+    <div class="timeline">
+      <div class="tl r pop" style="--d:.5s"><div class="dot">1</div><b>Município</b><span>escolher Ijuí/RS</span></div>
+      <div class="tl r pop" style="--d:.65s"><div class="dot">2</div><b>Importar</b><span>LicitaCon, empenhos, obras</span></div>
+      <div class="tl r pop" style="--d:.8s"><div class="dot">3</div><b>Recalcular</b><span>indicadores automáticos</span></div>
+      <div class="tl r pop" style="--d:.95s"><div class="dot">4</div><b>Abrir processo</b><span>nota por dimensão</span></div>
+      <div class="tl r pop" style="--d:1.1s"><div class="dot">5</div><b>Perguntar</b><span>assistente em português</span></div>
+    </div>
+    <aside class="notes">Agora, vamos ver o sistema funcionando.
+
+Com dados reais de Ijuí.
+
+(Plano B: se o banco ou a rede falharem, aperte V para rodar o vídeo, e narre por cima.)
+
+[0:05] Aqui está o painel do município.
+
+Seis mil, seiscentos e vinte e oito processos, todos os órgãos de Ijuí. A Prefeitura sozinha tem quatro mil, novecentos e vinte e dois.
+
+E vinte e nove na faixa atenção, de setenta para cima.
+
+[0:12] O texto reforça: é um desvio estatístico. Não é evidência de irregularidade.
+
+E aqui embaixo, o valor contratado ao longo dos anos.
+
+[0:24] Agora, só os processos na faixa atenção.
+
+A lista traz a nota, a modalidade, o valor e uma prévia.
+
+[0:30] Vou buscar o pregão oitenta e dois, de dois mil e vinte e quatro.
+
+E abrir a ficha.
+
+[0:42] Aqui está a nota decomposta.
+
+Cada dimensão, com a sua pontuação. E se foi calculada.
+
+[0:56] E esse link mostra o que ficou de fora.
+
+[1:00] Agora, o assistente.
+
+Eu pergunto, em português, quais modalidades têm mais processos.
+
+O plano é por regras. O modelo, se estiver ligado, só redige.
+
+Os números vêm de uma consulta determinística. O padrão do repositório é o Stub, sem modelo.
+
+E a resposta traz a cobertura e as fontes.
+
+[1:20] No grafo, órgãos, processos, fornecedores e sócios, conectados.
+
+As relações ambíguas ficam ocultas.
+
+[1:28] E, por fim, a página de metodologia, aberta.
+
+Pesos, limiares e os limites do modelo.
+
+Voltando aos slides: os resultados.</aside>
+  </section>
+
+  <section class="slide" data-title="A base em números" data-part="3" data-sec="41">
+    <div class="kicker r">A amostra: Prefeitura de Ijuí</div>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="card stat r" style="--d:.2s"><div class="big grad"><span data-count="4922">0</span></div><div class="lbl">processos de contratação (órgão 50100, 2015 a 2026)</div></div>
+      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="4689">0</span></div><div class="lbl">fornecedores, 748 deles vencedores</div></div>
+      <div class="card stat r" style="--d:.6s"><div class="big grad"><span data-count="239970">0</span></div><div class="lbl">empenhos</div></div>
+      <div class="card stat r" style="--d:.8s"><div class="big grad"><span data-count="552529">0</span></div><div class="lbl">pagamentos</div></div>
+    </div>
+    <p class="small r" style="--d:1.6s; margin-top:30px">47.809 itens · 4.853 processos com nota (tcc-1.2) · média das notas 15,4</p>
+    <div class="srcnote r fade" style="--d:2s">Fonte: consultas somente leitura ao banco do projeto em 05/12/2026, filtradas pelo órgão 50100 (Prefeitura de Ijuí). A base total do projeto é maior (outros órgãos), mas a análise e a validação do trabalho têm Ijuí como amostra.</div>
+    <aside class="notes">Esta é a amostra do trabalho: a Prefeitura de Ijuí.
+
+Quatro mil, novecentos e vinte e dois processos de contratação, de dois mil e quinze a dois mil e vinte e seis.
+
+Quatro mil, seiscentos e oitenta e nove fornecedores. Setecentos e quarenta e oito deles venceram alguma coisa.
+
+Duzentos e quarenta mil empenhos. E quinhentos e cinquenta e dois mil pagamentos.
+
+Mais quarenta e sete mil itens.
+
+Desses processos, quatro mil, oitocentos e cinquenta e três têm nota calculada. A média é quinze vírgula quatro.
+
+Eu consultei o banco em cinco de dezembro.
+
+O projeto guarda outros órgãos também. Mas a análise e a validação têm Ijuí como amostra. Então os números daqui para frente são de Ijuí.
+
+E trabalhar nesses dados trouxe o primeiro achado.</aside>
+  </section>
+
+  <section class="slide" data-title="Achado 1 · o esforço esteve nos dados" data-part="3" data-sec="45">
+    <div class="kicker r">Achado 1</div>
+    <h2 class="r" style="--d:.1s">O esforço esteve nos <span class="grad">dados</span>, não no modelo</h2>
+    <div class="grid g4" style="margin-top:56px; gap:22px">
+      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="17" data-dec="1">0</span><small>%</small></div><div class="lbl">dos processos com vencedor têm mais de um (259 de 1.521)</div></div>
+      <div class="card stat r" style="--d:.55s"><div class="big grad"><span data-count="23">0</span></div><div class="lbl">vencedores no processo com mais vencedores</div></div>
+      <div class="card stat r" style="--d:.7s"><div class="big grad"><span data-count="2.64" data-dec="2">0</span></div><div class="lbl">dimensões calculadas por processo, em média, de 8</div></div>
+      <div class="card stat r" style="--d:.85s"><div class="big grad"><span data-count="40.7" data-dec="1">0</span><small>%</small></div><div class="lbl">dos processos têm só uma dimensão calculada (2.001)</div></div>
+    </div>
+    <p class="lead r" style="--d:1.3s; margin-top:28px">A resposta do sistema: declarar <b style="color:var(--text)">insufficient_data</b>, nunca estimar.</p>
+    <div class="srcnote r fade" style="--d:2s">Fonte: banco do projeto em 05/12/2026, órgão 50100 (4.922 processos, tcc-1.2). O artigo traz auditorias de cortes anteriores (ex.: 59,9% de itens de preço inválidos em contratados, 11/11), que mudaram com a base.</div>
+    <aside class="notes">O primeiro achado.
+
+O maior esforço do trabalho não foi o modelo estatístico. Foram os dados.
+
+Olha só, em Ijuí.
+
+Dezessete por cento dos processos com vencedor têm mais de um vencedor. São duzentos e cinquenta e nove, de mil, quinhentos e vinte e um.
+
+Um deles tem vinte e três vencedores.
+
+E cada processo tem, em média, duas vírgula sessenta e quatro dimensões calculadas, de oito.
+
+Quarenta vírgula sete por cento têm só uma.
+
+E o que o sistema faz?
+
+Declara dados insuficientes.
+
+Ele nunca estima.
+
+Uma observação: o artigo traz auditorias de cortes anteriores, com outros números. Eles mudaram porque a base foi corrigida e cresceu. Cada um tem a sua data.
+
+E depois da auditoria, uma melhoria com ressalva.</aside>
+  </section>
+
+  <section class="slide" data-title="Vínculo exato · um ganho com ressalva" data-part="3" data-sec="55">
+    <div class="kicker r">Vínculo exato</div>
+    <h2 class="r" style="--d:.1s">Um ganho de cobertura, <span class="grad">com ressalva</span></h2>
+    <div class="grid g4" style="margin-top:56px; gap:22px">
+      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="35.4" data-dec="1">0</span><small>mil</small></div><div class="lbl">empenhos informam a licitação (14,7% dos 239.970); o importador não lia</div></div>
+      <div class="card stat r" style="--d:.55s"><div class="big grad"><span data-count="46.8" data-dec="1">0</span><small>%</small></div><div class="lbl">dos processos com execução calculada, 2.301 (eram 189, 3,8%)</div></div>
+      <div class="card stat r" style="--d:.7s"><div class="big grad"><span data-count="28815">0</span></div><div class="lbl">empenhos com valor errado no banco, corrigidos na análise</div></div>
+      <div class="card stat r" style="--d:.85s"><div class="big grad"><span data-count="134">0</span></div><div class="lbl">casos de execução alta que os aditivos não explicam (de 241)</div></div>
+    </div>
+    <p class="lead r" style="--d:1.3s; margin-top:44px">O pago é comparado ao contratado <b style="color:var(--text)">original</b>: aditivos inflam o sinal.</p>
+    <div class="srcnote r fade" style="--d:2s">Fonte: banco do projeto em 05/12/2026 (órgão 50100; execução 2.301 conferida) e artigo, seção de vínculo exato (189 → 2.301; 241 e 134 casos). Pesos e limiares inalterados.</div>
+    <aside class="notes">Depois da auditoria, eu fiz o importador ler o vínculo exato.
+
+O TCE informa a licitação em trinta e cinco mil empenhos de Ijuí. Quatorze vírgula sete por cento dos duzentos e quarenta mil.
+
+Com isso, a execução passou a ser calculada em quarenta e seis vírgula oito por cento dos processos. Dois mil, trezentos e um. Eram cento e oitenta e nove.
+
+No caminho, achei dois defeitos.
+
+Vinte e oito mil e oitocentos e quinze empenhos de Ijuí tinham o valor errado no banco.
+
+E a chave dos pagamentos não incluía a liquidação, então um pagamento sobrescrevia o outro.
+
+Corrigi os dois.
+
+Mas há uma ressalva.
+
+O pago é comparado ao contratado original. Que não inclui aditivos e prorrogações.
+
+Em Ijuí, duzentos e quarenta e um processos tiveram execução alta. Cruzando com os aditivos, oitenta e nove se explicam.
+
+Cento e trinta e quatro seguem sem explicação, e são os que vou conferir no portal.
+
+Até lá, esse sinal não é evidência de irregularidade.
+
+Antes do segundo achado, um retrato da cobertura.</aside>
+  </section>
+
+  <section class="slide" data-title="Cobertura por dimensão" data-part="3" data-sec="40">
+    <div class="kicker r">Resultado · Prefeitura de Ijuí</div>
+    <h2 class="r" style="--d:.1s">Quanto da amostra cada dimensão <span class="grad">alcança</span></h2>
+    <div class="mtable" style="gap:12px; margin-top:30px">
+      <div class="mrow r" style="--d:.3s"><span>Concentração</span><div class="track"><div class="fill s" style="--w:98.6%"></div></div><b>98,6%</b></div>
+      <div class="mrow r" style="--d:.4s"><span>Concorrência</span><div class="track"><div class="fill s" style="--w:57.6%"></div></div><b>57,6%</b></div>
+      <div class="mrow r" style="--d:.5s"><span>Execução</span><div class="track"><div class="fill s" style="--w:46.8%"></div></div><b>46,8%</b></div>
+      <div class="mrow r" style="--d:.6s"><span>Ritmo recente</span><div class="track"><div class="fill s" style="--w:30.9%"></div></div><b>30,9%</b></div>
+      <div class="mrow r" style="--d:.7s"><span>Preço</span><div class="track"><div class="fill s" style="--w:14.9%"></div></div><b>14,9%</b></div>
+      <div class="mrow r" style="--d:.8s"><span>Aditivos</span><div class="track"><div class="fill s" style="--w:14.5%"></div></div><b>14,5%</b></div>
+      <div class="mrow r" style="--d:.9s"><span>Sanção</span><div class="track"><div class="fill s" style="--w:0.7%"></div></div><b>0,7%</b></div>
+      <div class="mrow r" style="--d:1s"><span>Notas fiscais</span><div class="track"><div class="fill s" style="--w:0%"></div></div><b>0%</b></div>
+    </div>
+    <div class="r fade" style="--d:1.4s; margin-top:26px; display:flex; gap:14px; flex-wrap:wrap"><span class="chip">confiança muito baixa 42,1%</span><span class="chip">baixa 4,6%</span><span class="chip">média 50,0%</span><span class="chip ok">alta 3,3% (164)</span></div>
+    <p class="small r" style="--d:1.7s; margin-top:18px">Faixas entre os 4.853 com nota: atenção (≥ 70) 20 processos · observar 429 · abaixo de 40, 4.404.</p>
+    <div class="srcnote r fade" style="--d:2s">Fonte: banco do projeto em 05/12/2026, órgão 50100 (4.922 processos, tcc-1.2). Percentual = processos com a dimensão calculada. A tabela de notas fiscais não tem nenhuma nota ligável aos processos.</div>
+    <aside class="notes">Esse é o retrato honesto da amostra, conferido no banco em cinco de dezembro.
+
+Cada barra é a fração dos quatro mil, novecentos e vinte e dois processos de Ijuí em que a dimensão foi calculada.
+
+Concentração, quase todos. Concorrência, cinquenta e sete vírgula seis por cento.
+
+Execução, quarenta e seis vírgula oito. Eram menos de quatro, antes do vínculo exato.
+
+Ritmo, trinta e um. Preço e aditivos, quinze por cento. Sanção, menos de um por cento.
+
+E notas fiscais, zero. A dimensão existe, e o sistema diz que não calculou.
+
+Por isso a confiança. Em quarenta e dois por cento dos processos ela é muito baixa. Só três por cento têm confiança alta.
+
+E na faixa atenção, de setenta para cima, estão vinte processos. De quatro mil, oitocentos e cinquenta e três com nota.
+
+Isso reforça o ponto: o que o sistema sabe é limitado. E ele declara.
+
+Por isso, o segundo achado: nota alta não é conclusão.</aside>
+  </section>
+
+  <section class="slide" data-title="Achado 2 · nota e confiança" data-part="3" data-sec="35">
+    <div class="kicker r">Achado 2</div>
+    <h2 class="r" style="--d:.1s">Nota alta <span class="grad">não é</span> conclusão</h2>
+    <div class="row" style="gap:90px; margin-top:50px; align-items:center">
+      <div class="r pop" style="--d:.4s; text-align:center">
+        <div class="stat"><div class="big grad" style="font-size:170px"><span data-count="66.3" data-dec="1">0</span></div></div>
+        <div class="small" style="margin-top:6px">nota (pregão 82/2024)</div>
+      </div>
+      <div style="flex:1">
+        <div class="conf r" style="--d:.6s">
+          <div class="cs c1"><b>muito baixa</b><span>&lt; 0,25</span></div>
+          <div class="cs c2"><b>baixa</b><span>&lt; 0,40</span></div>
+          <div class="cs c3"><b>média</b><span>&lt; 0,70</span></div>
+          <div class="cs c4"><b>alta</b><span>≥ 0,70</span></div>
+          <div class="mark" style="left:67%"><i></i><em>peso efetivo 0,67</em></div>
+        </div>
+        <div class="small r" style="--d:.9s; margin-top:96px">confiança da evidência: depende de quanto peso foi realmente calculado</div>
+      </div>
+    </div>
+    <p class="lead r" style="--d:1.5s; margin-top:50px">Nota alta com confiança baixa é <b style="color:var(--text)">sinal frágil</b>, não irregularidade.</p>
+    <aside class="notes">O segundo achado.
+
+Nota alta não é conclusão.
+
+Eu separei a nota da confiança da evidência.
+
+A confiança depende só do peso das dimensões que foram realmente calculadas.
+
+No exemplo, o peso efetivo é zero vírgula sessenta e sete.
+
+Faixa média.
+
+Isso evita o erro mais provável de quem não é da área.
+
+Tomar um número alto como se fosse uma conclusão.
+
+Nota alta com confiança baixa é um sinal frágil.
+
+Não é uma irregularidade.
+
+O terceiro achado é sobre a consulta em linguagem natural.</aside>
+  </section>
+
+  <section class="slide" data-title="Experimentos entre modelos" data-part="3" data-sec="45">
+    <div class="kicker r">Resultado · Prefeitura de Ijuí</div>
+    <h2 class="r" style="--d:.1s">Modelos alternativos <span class="grad">concordam</span> no ranking</h2>
+    <div class="grid g4" style="margin-top:50px; gap:22px">
+      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="0.994" data-dec="3">0</span></div><div class="lbl">menor Spearman ao variar os pesos em ±20% (1.000 sorteios, 4.853 notas)</div></div>
+      <div class="card stat r" style="--d:.55s"><div class="big grad"><span data-count="0.968" data-dec="3">0</span></div><div class="lbl">menor Spearman entre o modelo B (adotado) e os agregadores C1 a C4 (até 0,994)</div></div>
+      <div class="card stat r" style="--d:.7s"><div class="big grad"><span data-count="59.5" data-dec="1">0</span><small>%</small></div><div class="lbl">menor sobreposição do 10% superior entre B e C1 a C4 (até 80,9%)</div></div>
+      <div class="card stat r" style="--d:.85s"><div class="big grad"><span data-count="51.7" data-dec="1">0</span><small>%</small></div><div class="lbl">dos 714 processos com aditivos têm a nota reduzida pela média renormalizada</div></div>
+    </div>
+    <div class="r fade" style="--d:1.3s; margin-top:28px; display:flex; gap:14px; flex-wrap:wrap"><span class="chip ok">B: adotado (tcc-1.2)</span><span class="chip warn">C1 a C4: medidos · não adotados</span><span class="chip warn">D: experimental · não adotado</span></div>
+    <p class="lead r" style="--d:1.6s; margin-top:22px; font-size:30px">Diagnósticos, não validação: a escolha entre eles <b style="color:var(--text)">depende da revisão humana</b>.</p>
+    <div class="srcnote r fade" style="--d:2s">Fonte: artigo, seções de sensibilidade dos pesos, auditoria do agregador e comparação entre modelos, no recorte da Prefeitura de Ijuí (cortes de 03/11 a 11/11/2026). O Modelo D foi comparado em um recorte maior e não entra aqui.</div>
+    <aside class="notes">Esse é o resultado dos experimentos entre modelos, na amostra de Ijuí.
+
+Primeiro, a sensibilidade dos pesos. Eu sorteei variações de mais ou menos vinte por cento, mil vezes, sobre as quatro mil, oitocentas e cinquenta e três notas. A correlação de Spearman nunca caiu abaixo de zero vírgula noventa e nove quatro.
+
+Segundo, os agregadores alternativos, C1 a C4. A correlação com o modelo adotado fica entre zero vírgula noventa e seis e zero vírgula noventa e nove. E o grupo dos dez por cento mais altos coincide entre sessenta e oitenta e um por cento.
+
+Terceiro, a auditoria do agregador. Em cinquenta e um vírgula sete por cento dos setecentos e quatorze processos com aditivos, a nota cai com a entrada da dimensão. É a limitação da média renormalizada.
+
+O B é o adotado. Os agregadores, e o Modelo D, experimental, foram medidos e não foram adotados.
+
+E isso não é validação. É diagnóstico. Quem decide é a revisão humana, que ainda não foi feita.
+
+Agora, a consulta em linguagem natural.</aside>
+  </section>
+
+  <section class="slide" data-title="Achado 3 · consulta assistida" data-part="3" data-sec="52">
+    <div class="kicker r">Achado 3</div>
+    <h2 class="r" style="--d:.1s">Consulta assistida: <span class="grad">200 casos</span></h2>
+    <div class="mtable">
+      <div class="mrow r" style="--d:0.35s"><span>Acerto da entidade-alvo</span><div class="track"><div class="fill s" style="--w:95.5%"></div><i class="tick" style="left:93%"></i></div><b>95,5%</b></div>
+      <div class="mrow r" style="--d:0.47s"><span>Acerto do formato do resultado</span><div class="track"><div class="fill s" style="--w:87.5%"></div><i class="tick" style="left:85%"></i></div><b>87,5%</b></div>
+      <div class="mrow r" style="--d:0.59s"><span>Validade do plano</span><div class="track"><div class="fill s" style="--w:94.5%"></div><i class="tick" style="left:92%"></i></div><b>94,5%</b></div>
+      <div class="mrow r" style="--d:0.71s"><span>Execução (proxy)</span><div class="track"><div class="fill s" style="--w:89.0%"></div><i class="tick" style="left:85%"></i></div><b>89,0%</b></div>
+      <div class="mrow r" style="--d:0.83s"><span>Acerto em seguimentos</span><div class="track"><div class="fill s" style="--w:95.8%"></div><i class="tick" style="left:90%"></i></div><b>95,8%</b></div>
+      <div class="mrow r" style="--d:0.95s"><span>Correção da cobertura</span><div class="track"><div class="fill s" style="--w:96.5%"></div><i class="tick" style="left:90%"></i></div><b>96,5%</b></div>
+    </div>
+    <div class="r fade" style="--d:1.3s; margin-top:28px; display:flex; gap:14px; flex-wrap:wrap">
+      <span class="chip">divergência semântica 6,0% (limite ≤ 8%)</span>
+      <span class="chip warn">acerto do formato 87,5% (meta 95%)</span>
+      <span class="chip ok">falso negativo de recusa 0/177</span>
+      <span class="chip ok">falso positivo de recusa 0/12</span>
+    </div>
+    <div class="srcnote r fade" style="--d:1.8s">Fonte: relatório de avaliação de 04/10/2026. A marca vertical é o piso aplicado na integração contínua, que não foi reduzido.</div>
+    <aside class="notes">O terceiro achado.
+
+Limitar o modelo de linguagem a planejar e redigir deu resultados corretos.
+
+E segurança medida.
+
+Esse é o resultado nos duzentos casos de teste.
+
+Cada barra é um resultado.
+
+E a marca vertical é o piso da integração contínua, que eu não reduzi.
+
+Todos passam do piso.
+
+Mas nem todos chegam ao valor desejado.
+
+O acerto do formato do resultado é oitenta e sete vírgula cinco por cento.
+
+Abaixo dos noventa e cinco desejados.
+
+E a divergência semântica é de seis por cento.
+
+Acima dos dois desejados.
+
+Por isso, a variante em que o modelo planeja não foi habilitada.
+
+Os critérios não foram atingidos.
+
+Agora, a verificação técnica.
+
+E existe a verificação humana.</aside>
+  </section>
+
+  <section class="slide" data-title="Qualidade" data-part="4" data-sec="33">
+    <div class="kicker r">Verificação técnica</div>
+    <div class="row" style="gap:120px; margin-top:20px">
+      <div class="ring r pop" style="--d:.2s">
+        <svg viewBox="0 0 400 400"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1e90d0"/><stop offset="1" stop-color="#22d3a5"/></linearGradient></defs>
+          <circle class="t" cx="200" cy="200" r="175"/><circle class="p" cx="200" cy="200" r="175"/></svg>
+        <div class="n"><b class="grad"><span data-count="1516">0</span></b><span>testes do backend</span></div>
+      </div>
+      <div class="checks">
+        <div class="r" style="--d:.6s">PostgreSQL real nos testes (Testcontainers)</div>
+        <div class="r" style="--d:.8s">Oráculo numérico para o assistente</div>
+        <div class="r" style="--d:1s">Testes adversariais e de segurança</div>
+        <div class="r" style="--d:1.2s">CI no GitHub Actions bloqueia regressões</div>
+        <div class="r" style="--d:1.4s">Pisos de qualidade nunca são rebaixados</div>
+        <div class="r" style="--d:1.6s">Backend: 0 falhas, 9 ignorados · Python: 266 aprovados, 1 falha registrada (pacote cego do piloto humano)</div>
+      </div>
+    </div>
+  
+    <div class="srcnote r fade" style="--d:2s">Fonte: execução local em 05/12/2026 (dotnet test: 1.516 aprovados, 9 ignorados, 0 falhas; pytest: 266 aprovados, 1 falha, 1 xfail). O artigo registra 1.327 aprovados em 03/11/2026, antes do crescimento da suíte.</div>
+    <aside class="notes">Na verificação técnica, rodei a suíte de novo em cinco de dezembro.
+
+No backend, mil, quinhentos e dezesseis testes aprovados, nove ignorados e nenhuma falha.
+
+O artigo registra mil, trezentos e vinte e sete, de três de novembro. A suíte cresceu desde então.
+
+Na parte em Python, duzentos e sessenta e seis aprovados. E uma falha, que eu deixo registrada em vez de esconder: o teste que confere o pacote cego do piloto humano recusa um arquivo, porque ele cita o modelo fora do campo de ano e modelo. É um problema do material do piloto. Não do cálculo das notas.
+
+Os testes usam um PostgreSQL de verdade.
+
+Incluem um oráculo numérico para o assistente.
+
+E testes adversariais e de segurança.
+
+Os pisos de qualidade não são reduzidos para o teste passar.
+
+Mas a qualidade técnica é só uma camada.
+
+A validação dos sinais é outra.</aside>
+  </section>
+
+  <section class="slide" data-title="Validação" data-part="4" data-sec="45">
+    <div class="kicker r">Validação dos sinais</div>
+    <h2 class="r" style="--d:.1s">Três instrumentos, <span class="grad">com o status real</span></h2>
+    <div class="grid g3" style="margin-top:56px; gap:28px">
+      <div class="card vcard r" style="--d:.45s"><span class="pill ok">realizado</span><b>200 casos rotulados</b><p>Camada de consulta, com pisos mínimos aplicados na integração contínua</p></div>
+      <div class="card vcard r" style="--d:.65s"><span class="pill ok">realizado</span><b>Reconciliação e segurança</b><p>Somas e rankings conferidos à parte; CPF completo nunca exibido</p></div>
+      <div class="card vcard r" style="--d:.85s"><span class="pill warn">trabalho futuro</span><b>Revisão humana</b><p>Protocolo pronto: amostra de 150 e piloto de 40. Não executada, por falta de revisores.</p></div>
+    </div>
+    <p class="small r" style="--d:1.3s; margin-top:34px; font-size:26px">A amostra é intencional: seus resultados não se extrapolam à base e não são acurácia jurídica.</p>
+    <aside class="notes">Aqui, eu quero ser transparente.
+
+Com o estado real de cada instrumento.
+
+Os duzentos casos da consulta foram realizados.
+
+Os testes de reconciliação e de segurança também.
+
+A revisão humana foi estruturada. E não foi executada.
+
+Faltaram revisores independentes.
+
+Nenhuma ficha foi revisada. Nenhum rótulo foi atribuído.
+
+A amostra de cento e cinquenta está sorteada, com semente fixa.
+
+O piloto de quarenta está pronto, para dois revisores que não veem a nota nem o modelo.
+
+O resultado fica como trabalho futuro, como no artigo.
+
+A amostra é intencional.
+
+Então, quando houver resultado, ele não se extrapola à base.
+
+E não é acurácia jurídica.
+
+Mas o que, de fato, está pronto?</aside>
+  </section>
+
+  <section class="slide" data-title="Implementado, experimental e planejado" data-part="4" data-sec="40">
+    <div class="kicker r">Estado real do sistema</div>
+    <h2 class="r" style="--d:.1s">O que existe, o que é <span class="grad">experimento</span></h2>
+    <div class="grid g3" style="margin-top:36px; gap:24px">
+      <div class="card vcard r" style="--d:.4s"><span class="pill ok">implementado</span><p style="font-size:26px; line-height:1.55">Ingestão de 10 famílias do TCE-RS, PNCP, CGU e Receita<br>Modelo B · 8 dimensões · tcc-1.2<br>Painel, ficha do processo e do fornecedor<br>Grafo com proveniência<br>Processos semelhantes (vetores em quase toda a amostra de Ijuí)<br>Assistente com plano por regras<br>Cinco alertas de padrão</p></div>
+      <div class="card vcard r" style="--d:.6s"><span class="pill exp">experimental</span><p style="font-size:26px; line-height:1.55">Modelo D: atipicidade, alertas e cobertura<br>Agregadores C1 a C4<br>Busca por texto livre (depende de provedor de embeddings)<br>Redação por LLM, com Ollama opcional<br>Reconciliação do SIAPC, em modo sombra</p></div>
+      <div class="card vcard r" style="--d:.8s"><span class="pill plan">planejado</span><p style="font-size:26px; line-height:1.55">Revisão humana: piloto de 40 e amostra de 150<br>Calibração de pesos com casos rotulados<br>Recalibrar a busca com os vetores reais<br>Outros municípios gaúchos<br>LLM planejando a consulta: critérios não atingidos, fora do código</p></div>
+    </div>
+    <div class="srcnote r fade" style="--d:2s">Fonte: código-fonte (conferido em 05/12/2026) e artigo. “Implementado” significa presente e testado, não validado como detector de irregularidades.</div>
+    <aside class="notes">Aqui, eu separo o que existe do que é experimento e do que é plano.
+
+Implementado: a ingestão, o modelo B com oito dimensões, o painel, as fichas, o grafo, os processos semelhantes, o assistente com plano por regras e os cinco alertas.
+
+Implementado quer dizer presente e testado. Não quer dizer validado como detector de irregularidades.
+
+Experimental: o modelo D, os agregadores C1 a C4, a busca por texto livre, a redação por modelo de linguagem, e a reconciliação do SIAPC em modo sombra.
+
+Planejado: a revisão humana, a calibração dos pesos, a recalibração da busca com vetores reais, outros municípios, e um modelo que planeje a consulta.
+
+Esse último não está no código. Os critérios não foram atingidos.
+
+Agora, ética e ameaças à validade.</aside>
+  </section>
+
+  <section class="slide" data-title="Ética e ameaças à validade" data-part="4" data-sec="41">
+    <div class="kicker r">Ética e limites</div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <h3 class="r" style="--d:.1s; font-size:50px">Ética e LGPD</h3>
+        <div class="list">
+          <div class="r" style="--d:.3s"><b>Minimização</b><span>nenhum CPF completo nas interfaces, e há teste automatizado</span></div>
+          <div class="r" style="--d:.45s"><b>Finalidade declarada</b><span>todo indicador é sinal, nunca acusação</span></div>
+          <div class="r" style="--d:.6s"><b>Respeito às fontes</b><span>limites de requisição; sem burlar bloqueios</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="r" style="--d:.2s; font-size:50px">Ameaças à validade</h3>
+        <div class="list">
+          <div class="r" style="--d:.4s"><b>Construto</b><span>mede atipicidade, não irregularidade</span></div>
+          <div class="r" style="--d:.55s"><b>Calibração e validade externa</b><span>pesos sem casos confirmados; um município</span></div>
+          <div class="r" style="--d:.7s"><b>Cruzamento empenho × licitação</b><span>exato só onde a fonte informa a licitação; o resto é declarado</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">Sobre ética.
+
+Os dados são públicos, amparados pela Lei de Acesso à Informação.
+
+Mas podem conter dados pessoais. Como os sócios das empresas.
+
+Por isso, três medidas.
+
+Minimização: nenhum CPF completo aparece nas telas.
+
+Finalidade declarada: todo indicador é um sinal. Nunca uma acusação.
+
+E respeito às fontes, com limite de requisições.
+
+E sobre as ameaças à validade.
+
+A nota mede atipicidade. Não irregularidade.
+
+Os pesos não foram calibrados com casos confirmados.
+
+O estudo é de um município só.
+
+E o cruzamento entre empenho e licitação só é exato onde a fonte informa a licitação.
+
+No resto, há ambiguidade. Que o sistema declara.
+
+Fechando: voltemos à pergunta do início.</aside>
+  </section>
+
+  <section class="slide" data-title="Conclusão" data-part="5" data-sec="54">
+    <div class="kicker r">Conclusão</div>
+    <h2 class="r" style="--d:.1s">É possível? <span class="grad">Sim, com limites declarados.</span></h2>
+    <div class="objs">
+      <div class="orow r" style="--d:.4s"><span class="l grad">1</span><b>Pipeline reprodutível com proveniência</b><span class="pill ok">atendido</span></div>
+      <div class="orow r" style="--d:.55s"><span class="l grad">2</span><b>Escore que declara a ausência de dados</b><span class="pill ok">atendido</span></div>
+      <div class="orow r" style="--d:.7s"><span class="l grad">3</span><b>Consulta sem LLM no banco</b><span class="pill ok">atendido</span></div>
+      <div class="orow r" style="--d:.85s"><span class="l grad">4</span><b>Avaliação e validação manual</b><span class="pill warn">parcial</span></div>
+    </div>
+    <p class="lead r" style="--d:1.4s; margin-top:36px">Utilidade como triagem: hipótese plausível, <b style="color:var(--text)">ainda não demonstrada</b>.</p>
+    <aside class="notes">Então, é possível?
+
+Integrar dados abertos de contratações municipais.
+
+E extrair sinais explicáveis.
+
+Sim. Com limites declarados.
+
+Os três primeiros objetivos foram atendidos.
+
+A coleta com a origem de cada dado.
+
+A nota que declara a ausência de dados.
+
+E a consulta sem o modelo de linguagem no banco.
+
+O quarto foi atendido em parte.
+
+A avaliação técnica foi feita. A revisão humana foi estruturada e não foi executada.
+
+Fica como trabalho futuro.
+
+Por isso, a utilidade da nota como triagem é uma hipótese plausível.
+
+Ainda não demonstrada.
+
+E o ganho da automação é de tempo. Não de correção.
+
+Porque a auditoria mostrou que ela também introduz defeitos.
+
+Os limites principais.
+
+O cruzamento entre processo e execução financeira. Parte dos empenhos não informa a licitação, e o pago é comparado ao contratado sem aditivos.
+
+Os pesos sem calibração.
+
+E o estudo de um município só.
+
+E o que fica para o futuro?</aside>
+  </section>
+
+  <section class="slide" data-title="Próximos passos" data-part="5" data-sec="23">
+    <div class="kicker r">Limites e próximos passos</div>
+    <h2 class="r" style="--d:.1s">O que vem <span class="grad">depois</span></h2>
+    <div class="steps tight">
+      <div class="r" style="--d:.35s">Executar a revisão manual, a partir do piloto de 40, e medir a concordância</div>
+      <div class="r" style="--d:.48s">Decidir entre os modelos B, D e C2 — o D é experimental e não foi adotado</div>
+      <div class="r" style="--d:.61s">Calibrar pesos e limiares com casos rotulados por órgãos de controle</div>
+      <div class="r" style="--d:.74s">Expandir a validação para outros municípios gaúchos</div>
+      <div class="r" style="--d:.87s">Integrar a reconciliação do SIAPC (hoje em modo sombra)</div>
+    </div>
+  
+    <aside class="notes">Cinco passos.
+
+Primeiro: executar a revisão manual, a começar pelo piloto de quarenta, e medir a concordância entre os revisores.
+
+Segundo: decidir entre os modelos B, D e C2. O Modelo D separa atipicidade, alertas e cobertura. Foi medido. Não foi adotado.
+
+Terceiro: calibrar os pesos com casos classificados por órgãos de controle.
+
+Quarto: expandir a validação para outros municípios gaúchos.
+
+E quinto: integrar a reconciliação do SIAPC, que hoje está em modo sombra.
+
+Uma limitação que eu declaro, se perguntarem: a média renormalizada não é monótona. Entrar uma sanção ou um aditivo com escore baixo pode reduzir a nota.
+
+Eu encerro com o princípio que guiou o projeto.</aside>
+  </section>
+
+  <section class="slide center" data-title="Encerramento" data-part="5" data-sec="9">
+    <div class="r pop" style="--d:.1s"><div class="logo-pill"><img src="assets/logo.png" alt="Íris Pública"></div></div>
+    <h2 class="r" style="--d:.6s; margin-top:70px; font-size:76px">Um indicador alto é um <span class="grad">convite a olhar</span>,<br>nunca um veredito.</h2>
+    <p class="lead r" style="--d:1.2s; margin-top:50px">Obrigado! Perguntas?</p>
+    <div class="r" style="--d:1.5s; margin-top:34px"><span class="tag">github.com/IgorPaslauski/IrisPublica</span></div>
+  
+    <aside class="notes">Um indicador alto é um convite para olhar com mais atenção.
+
+Nunca um veredito.
+
+Muito obrigado!
+
+Fico à disposição para as perguntas.</aside>
+  </section>
+
+  <section class="slide center" data-title="Apêndice" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice</div>
+    <h1 class="r" style="--d:.1s">Perguntas <span class="grad">previstas</span></h1>
+    <p class="lead r" style="--d:.6s; margin-top:40px">Slides de reserva. Acesse pelo índice (tecla G).</p>
+    <aside class="notes">A partir daqui, são slides de reserva.
+
+Para as perguntas mais previsíveis.
+
+Use o índice, na tecla G.</aside>
+  </section>
+
+  <section class="slide center" data-title="Dado aberto não é dado útil" data-part="A" data-sec="0">
+    <h2 class="r" style="--d:.1s; font-size:130px">Dado aberto<br><span class="muted">não é</span> <span class="grad">dado útil.</span></h2>
+    <p class="lead r" style="--d:.9s; margin-top:50px">Está tudo público. Só não está <b style="color:var(--text)">junto</b>.</p>
+  
+    <div class="tagrow r" style="--d:1.3s; justify-content:center; margin-top:34px"><span class="tag">espalhado</span><span class="tag">sem ligação entre as fontes</span></div>
+    <aside class="notes">Mas está tudo espalhado.
+
+E os dados não conversam entre si.
+
+Ou seja:
+
+Dado aberto não é a mesma coisa que dado útil.
+
+E é aí que está o problema.</aside>
+  </section>
+
+  <section class="slide" data-title="A proposta" data-part="A" data-sec="0">
+    <div class="kicker r">A proposta</div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card pillar r" style="--d:.2s"><div class="num grad">1</div><h3 style="font-size:64px">Integrar</h3><p>Uma base única, rastreável até o registro de origem.</p></div>
+      <div class="card pillar r" style="--d:.45s"><div class="num grad">2</div><h3 style="font-size:64px">Pontuar</h3><p>Sinais estatísticos de atipicidade, de 0 a 100.</p></div>
+      <div class="card pillar r" style="--d:.7s"><div class="num grad">3</div><h3 style="font-size:64px">Explicar</h3><p>Cada nota mostra de onde veio — e o que ficou de fora.</p></div>
+    </div>
+  
+    <aside class="notes">A proposta se resume em três verbos.
+
+Integrar.
+
+Reunir tudo em uma base única, que dá para rastrear até a origem.
+
+Pontuar.
+
+Calcular sinais estatísticos, de zero a cem.
+
+E explicar.
+
+Cada nota mostra de onde veio. E o que ficou de fora.
+
+Mas existe um princípio que atravessa todo o projeto.</aside>
+  </section>
+
+  <section class="slide" data-title="Fontes de dados" data-part="A" data-sec="0">
+    <div class="kicker r">Etapa 1 · fontes</div>
+    <h2 class="r" style="--d:.1s">De onde vêm os <span class="grad">dados</span></h2>
+    <div class="grid g4" style="margin-top:60px; gap:24px">
+      <div class="card rel r" style="--d:.4s"><b class="name">TCE-RS</b><div class="does" style="min-height:0">LicitaCon (licitações e contratos) · empenhos, liquidações e pagamentos · obras · balancetes · indicadores fiscais · notas fiscais · decisões</div></div>
+      <div class="card rel r" style="--d:.55s"><b class="name">PNCP</b><div class="does" style="min-height:0">contratações nacionais · completa as lacunas dos processos</div></div>
+      <div class="card rel r" style="--d:.7s"><b class="name">Receita Federal</b><div class="does" style="min-height:0">via BrasilAPI · cadastro das empresas · quadro de sócios</div></div>
+      <div class="card rel r" style="--d:.85s"><b class="name">CGU</b><div class="does" style="min-height:0">sanções: CEIS e CNEP</div></div>
+    </div>
+    <p class="lead r" style="--d:1.4s; margin-top:40px">Tudo vira uma única base, com a origem de cada registro preservada.</p>
+    <p class="small r" style="--d:1.6s; margin-top:16px">Fiscal e IEGM aparecem no painel como contexto e ficam fora da nota.</p>
+    <aside class="notes">Começando pelas fontes.
+
+Quatro delas.
+
+O TCE-RS.
+
+Licitações e contratos, empenhos e pagamentos, obras, balancetes, indicadores fiscais, notas fiscais e decisões.
+
+O PNCP.
+
+Ele completa as lacunas dos processos.
+
+A Receita Federal.
+
+O cadastro das empresas, e o quadro de sócios.
+
+E a CGU.
+
+As sanções.
+
+Tudo isso vira uma única base.
+
+Com a origem de cada registro preservada.
+
+Fiscal e IEGM também entram no painel. São contexto. Ficam fora da nota do processo.
+
+E como essa base é organizada?</aside>
+  </section>
+
+  <section class="slide" data-title="Saúde das fontes" data-part="A" data-sec="0">
+    <div class="split">
+      <div>
+        <div class="kicker r">Engenharia de dados</div>
+        <h2 class="r" style="--d:.1s">Saúde das <span class="grad">fontes</span></h2>
+        <p class="lead r" style="--d:.5s; margin-top:28px; font-size:32px">17 fontes monitoradas: 14 saudáveis, 1 degradada, 2 sem registro de carga.</p>
+        <p class="small r" style="--d:.7s; margin-top:16px">Cobertura em registros lidos, duração e último status. A tela distingue “indisponível” de “cobertura zero”.</p>
+      </div>
+      <div class="shot tilt"><div class="bar"><i></i><i></i><i></i><em>iris-publica · saúde das fontes</em></div><img src="assets/crop-fontes.png" alt="Saúde das fontes"></div>
+    </div>
+    <div class="srcnote r fade" style="--d:2s">Fonte: captura da tela de saúde das fontes em 05/12/2026. Ex.: receita-cnpj-cadastro, 144,3 mi de linhas em 51 min 32 s; tce-previdencia, 5,36 mi em 59 min 42 s.</div>
+    <aside class="notes">Essa tela mostra a saúde de cada fonte.
+
+Dezessete fontes. Quatorze saudáveis.
+
+Uma degradada: o catálogo CKAN do TCE, cuja última carga falhou em dezoito de setembro.
+
+E duas sem registro de carga: as sanções da CGU e a base de sócios.
+
+Repare nos números.
+
+O cadastro da Receita tem cento e quarenta e quatro milhões de linhas, lidas em cinquenta e um minutos.
+
+A previdência do TCE, cinco milhões, em cinquenta e nove.
+
+A tela diz o que está indisponível. E não finge que isso é cobertura zero saudável.
+
+E o ganho disso é o tempo.</aside>
+  </section>
+
+  <section class="slide" data-title="O que cada dimensão olha" data-part="A" data-sec="0">
+    <div class="kicker r">As 8 dimensões</div>
+    <h2 class="r" style="--d:.1s">O que cada uma <span class="grad">olha</span></h2>
+    <div class="grid g4" style="margin-top:48px; gap:22px">
+      <div class="card feat r" style="--d:0.3s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Preço <span class="small" style="font-size:22px; font-weight:600">0,18</span></h3><p style="font-size:25px">Preço unitário comparado ao de processos parecidos</p></div>
+      <div class="card feat r" style="--d:0.4s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Concorrência <span class="small" style="font-size:22px; font-weight:600">0,15</span></h3><p style="font-size:25px">Número de participantes comparado ao normal da modalidade</p></div>
+      <div class="card feat r" style="--d:0.5s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Concentração <span class="small" style="font-size:22px; font-weight:600">0,15</span></h3><p style="font-size:25px">Poucos fornecedores dominando o mercado, inclusive por sócios</p></div>
+      <div class="card feat r" style="--d:0.6s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Ritmo recente <span class="small" style="font-size:22px; font-weight:600">0,12</span></h3><p style="font-size:25px">Crescimento rápido de vitórias e de valor</p></div>
+      <div class="card feat r" style="--d:0.7s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Execução <span class="small" style="font-size:22px; font-weight:600">0,15</span></h3><p style="font-size:25px">Quanto foi pago em relação ao contratado</p></div>
+      <div class="card feat r" style="--d:0.8s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Aditivos <span class="small" style="font-size:22px; font-weight:600">0,10</span></h3><p style="font-size:25px">Quantidade, valor e prazo dos aditivos</p></div>
+      <div class="card feat r" style="--d:0.9s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Sanção <span class="small" style="font-size:22px; font-weight:600">0,10</span></h3><p style="font-size:25px">Vencedor ou sócios em decisões e listas de sanção</p></div>
+      <div class="card feat r" style="--d:1.0s; padding:30px 30px"><h3 style="font-size:36px; margin-bottom:10px">Notas fiscais <span class="small" style="font-size:22px; font-weight:600">0,05</span></h3><p style="font-size:25px">Notas fiscais ao órgão sem empenho nem licitação</p></div>
+    </div>
+    <p class="small r" style="--d:1.4s; margin-top:34px">O número ao lado do nome é o peso da dimensão na nota.</p>
+    <aside class="notes">Mas o que cada dimensão olha?
+
+Preço.
+
+Compara o preço unitário com o de processos parecidos.
+
+Concorrência.
+
+Quantos participantes teve, em relação ao normal da modalidade.
+
+Concentração.
+
+Se poucos fornecedores dominam o mercado. Inclusive por sócios em comum.
+
+Ritmo recente.
+
+Se o fornecedor passou a ganhar muito mais, em pouco tempo.
+
+Execução.
+
+Quanto foi pago, em relação ao contratado.
+
+Aditivos.
+
+Quantos foram, de quanto, e de quanto tempo.
+
+Sanção.
+
+Se o vencedor, ou os sócios, aparecem em decisões ou listas de sanção.
+
+E notas fiscais.
+
+Notas emitidas ao órgão, sem empenho e sem licitação.
+
+Agora, vamos ver isso em um caso real.</aside>
+  </section>
+
+  <section class="slide" data-title="Detalhe do processo" data-part="A" data-sec="0">
+    <div class="split rev">
+      <div class="shot tilt2"><div class="bar"><i></i><i></i><i></i><em>iris-publica · processo 82/2024</em></div><img src="assets/crop-processo.png" alt="Processo"></div>
+      <div>
+        <div class="kicker r">Detalhe do processo</div>
+        <h2 class="r" style="--d:.1s">Nota <span class="grad">decomposta</span></h2>
+        <p class="lead r" style="--d:.5s; margin-top:36px; font-size:34px">Cada dimensão, seus números e as fontes cruzadas.</p>
+      </div>
+    </div>
+  
+    <div class="tagrow r" style="--d:1.2s; margin-top:30px"><span class="tag">vínculo financeiro exato</span></div>
+    <aside class="notes">Na ficha do processo, a nota aparece decomposta.
+
+Cada dimensão, com os seus números.
+
+E os cruzamentos com outras fontes.
+
+Repare nesta indicação: vínculo financeiro exato.
+
+O TCE informa a licitação em parte dos empenhos. Quando informa, o sistema usa o vínculo exato.
+
+Quando não informa, ele recusa a ambiguidade, e avisa.
+
+E o fornecedor? Com quem ele se relaciona?</aside>
+  </section>
+
+  <section class="slide" data-title="Fornecedores e relações" data-part="A" data-sec="0">
+    <div class="kicker r">Fornecedores e relações</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Fornecedores e sócios</h2>
+    <div class="tagrow r" style="--d:.35s; margin-top:22px"><span class="tag">totais e execução financeira</span><span class="tag">quadro de sócios</span><span class="tag">sem nota geral do fornecedor</span></div>
+    <div class="shot r" style="--d:.5s; margin:28px auto 0; width:1120px"><div class="bar"><i></i><i></i><i></i><em>ficha do fornecedor · razão social omitida</em></div><img src="assets/crop-fornecedor.png" alt="Fornecedor"></div>
+    <div class="srcnote r fade" style="--d:1.6s">Fonte: captura em 05/12/2026. Em contratos: R$ 461,6 mil (o artigo cita R$ 571,2 mil, de outra data de corte; divergência registrada em divergencias-artigo.md).</div>
+  
+    <aside class="notes">Na ficha do fornecedor, aparecem os totais dos processos e da execução financeira.
+
+E o quadro de sócios.
+
+Não existe uma nota geral do fornecedor.
+
+E o texto avisa:
+
+A concentração descreve o histórico. Não uma irregularidade.
+
+Nesta captura, eu omiti a razão social.
+
+Repare que cada total tem a sua fonte. O pago, por exemplo, vem dos pagamentos importados.
+
+E dá para seguir as relações dessa empresa em um grafo.</aside>
+  </section>
+
+  <section class="slide" data-title="Alertas de padrão" data-part="A" data-sec="0">
+    <div class="kicker r">Alertas de padrão</div>
+    <h2 class="r" style="--d:.1s">Cinco regras <span class="grad">na tela</span></h2>
+    <div class="grid g5" style="margin-top:40px">
+      <div class="card feat r" style="--d:.35s"><div class="e"><i class="ic" data-ic="scissors"></i></div><h3>Fracionamento</h3><p>Dispensas em série. A soma passa do limite.</p></div>
+      <div class="card feat r" style="--d:.48s"><div class="e"><i class="ic" data-ic="sprout"></i></div><h3>Empresa recente</h3><p>CNPJ com até um ano na assinatura e contrato relevante.</p></div>
+      <div class="card feat r" style="--d:.61s"><div class="e"><i class="ic" data-ic="link"></i></div><h3>Sócio compartilhado</h3><p>Mesmo sócio entre concorrentes do processo.</p></div>
+      <div class="card feat r" style="--d:.74s"><div class="e"><i class="ic" data-ic="mail"></i></div><h3>Cadastro compartilhado</h3><p>Mesmo contato ou endereço entre concorrentes.</p></div>
+      <div class="card feat r" style="--d:.87s"><div class="e"><i class="ic" data-ic="scale"></i></div><h3>Sanção vigente</h3><p>Sanção em vigor no período do contrato.</p></div>
+    </div>
+  
+    <p class="small r" style="--d:1.15s; margin-top:28px; font-size:24px">Avaliação de 03/11: as quatro regras de padrão tiveram poucos casos e poucos positivos. Não prova que funcionam, nem que não funcionam. Sanção vigente ficou fora dessa medida. No artigo, o alerta do Modelo D é outro objeto.</p>
+    <aside class="notes">A tela de alertas tem cinco regras.
+
+Fracionamento: dispensas em série, do mesmo órgão e do mesmo fornecedor, cuja soma passa do limite. É indício para conferência. Não é conclusão de que alguém fugiu do limite.
+
+Empresa recente: CNPJ com até um ano na data da assinatura, em contrato relevante. Credenciamento fica de fora.
+
+Sócio compartilhado e cadastro compartilhado valem entre concorrentes do mesmo processo.
+
+E sanção vigente: sanção em vigor no período do contrato.
+
+A avaliação de três de novembro mediu só as quatro primeiras. Poucos casos, poucos positivos. Eu não afirmo que funcionam, nem que não funcionam. Sanção vigente ficou fora, porque o desfecho seria a própria sanção.
+
+Atenção: no artigo, a palavra alerta é outra coisa. É o Modelo D, experimental, que separa sanção, nota fiscal e aditivos como ocorrência. Esse modelo não foi adotado.
+
+Agora, em vez de só descrever, vou mostrar o sistema funcionando.</aside>
+  </section>
+
+  <section class="slide" data-title="Desempenho" data-part="A" data-sec="0">
+    <div class="kicker r">Resultado</div>
+    <h2 class="r" style="--d:.1s">Desempenho no <span class="grad">banco populado</span></h2>
+    <div class="mtable wide">
+      <div class="mrow r" style="--d:.35s"><span>Assistente · ranking flexível de itens</span><div class="track"><div class="fill s" style="--w:69.5%"></div></div><b>1.389 ms</b></div>
+      <div class="mrow r" style="--d:.5s"><span>Grafo · qualidade dos dados</span><div class="track"><div class="fill s" style="--w:94%"></div></div><b>1.879 ms</b></div>
+      <div class="mrow r" style="--d:.65s"><span>Grafo · caminho, profundidade 2</span><div class="track"><div class="fill s" style="--w:4%"></div></div><b>80 ms</b></div>
+      <div class="mrow r" style="--d:.8s"><span>Grafo · caminho, profundidade 3</span><div class="track"><div class="fill s" style="--w:13%"></div></div><b>261 ms</b></div>
+    </div>
+    <p class="small r" style="--d:1.2s; margin-top:22px; font-size:26px">p95, recorte Ijuí/2024 · escala da barra: 2 s · orçamento: 2 s para consultas e 5 s para caminhos · 0% de erros</p>
+    <div class="r fade" style="--d:1.5s; margin-top:20px; display:flex; gap:14px; flex-wrap:wrap"><span class="chip warn">sem orçamento: ranking de fornecedores do município p95 ≈ 2,1 s; sem escopo ≈ 4,2 s</span><span class="chip">8 a 20 repetições · máquina não caracterizada</span></div>
+    <div class="srcnote r fade" style="--d:2s">Fonte: artigo, seção de desempenho (versão de 22/11/2026). Com poucas repetições, p95 e p99 valem como ordem de grandeza.</div>
+    <aside class="notes">O desempenho foi medido em banco populado, no recorte de Ijuí de dois mil e vinte e quatro.
+
+O ranking de itens do assistente, p noventa e cinco de mil, trezentos e oitenta e nove milissegundos.
+
+O grafo de qualidade, mil, oitocentos e setenta e nove.
+
+O caminho entre dois nós: oitenta, com profundidade dois. Duzentos e sessenta e um, com profundidade três.
+
+Todos dentro do orçamento, de dois segundos para consultas e cinco para caminhos.
+
+Mas há ressalvas.
+
+Foram poucas repetições, de oito a vinte. Então p noventa e cinco é ordem de grandeza.
+
+A máquina não está caracterizada. Não dá para comparar com outros ambientes.
+
+E consultas amplas, sem orçamento, passam do limite. O ranking de fornecedores do município leva cerca de dois segundos. Sem nenhum escopo, mais de quatro.
+
+Fechando os resultados: a verificação técnica.</aside>
+  </section>
+
+  <section class="slide" data-title="Contribuições" data-part="A" data-sec="0">
+    <div class="kicker r">Contribuições</div>
+    <h2 class="r" style="--d:.1s">Três ideias <span class="grad">transferíveis</span></h2>
+    <div class="grid g3" style="margin-top:60px; gap:28px">
+      <div class="card obj r" style="--d:.4s"><div class="letter grad">1</div><h3 style="font-size:40px; margin-bottom:12px">Escore com estados explícitos</h3><p>Cada dimensão diz se foi calculada, não se aplica ou não teve dados.</p></div>
+      <div class="card obj r" style="--d:.6s"><div class="letter grad">2</div><h3 style="font-size:40px; margin-bottom:12px">LLM confinado</h3><p>O plano é por regras. O modelo, se ligado, só redige.</p></div>
+      <div class="card obj r" style="--d:.8s"><div class="letter grad">3</div><h3 style="font-size:40px; margin-bottom:12px">Validação sem exagero</h3><p>Protocolo que não apresenta resultados como acurácia jurídica.</p></div>
+    </div>
+    <aside class="notes">Eu destaco três contribuições.
+
+Primeira.
+
+Uma nota em que cada dimensão diz se foi calculada, se não se aplica, ou se faltaram dados.
+
+Em vez de esconder a ausência.
+
+Segunda.
+
+Um modelo de linguagem confinado.
+
+O plano é por regras. O modelo, se estiver ligado, só redige.
+
+A execução é determinística.
+
+Terceira.
+
+Um protocolo de validação que não apresenta os resultados como acurácia jurídica.
+
+E os resultados mostram que a abordagem é viável em escala municipal real.
+
+Agora, voltemos à pergunta do início.</aside>
+  </section>
+
+  <section class="slide" data-title="Por que não aprendizado supervisionado?" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Por que não aprendizado supervisionado?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">Não há casos rotulados de irregularidade para treinar</div><div class="r" style="--d:0.50s">O escore mede atipicidade, não probabilidade de infração</div><div class="r" style="--d:0.65s">Gallego et al. (2021) dependem de rótulos conhecidos</div><div class="r" style="--d:0.80s">Pesos declarados são auditáveis e reproduzíveis</div></div>
+    <aside class="notes">Abordagens supervisionadas precisam de casos conhecidos de irregularidade.
+
+Eu não tenho esses rótulos.
+
+Por isso, uso estatística robusta, com pesos declarados.
+
+O custo: eu meço atipicidade. Não a probabilidade de infração.
+
+A vantagem: a conta é auditável.
+
+Qualquer pessoa pode refazer.</aside>
+  </section>
+
+  <section class="slide" data-title="Como os pesos foram escolhidos?" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Como os pesos foram escolhidos?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">Somam 1: 0,60 estruturais e 0,40 de cruzamento</div><div class="r" style="--d:0.50s">Critério 1: proximidade do sinal com o objeto da contratação (preço, competição, concentração)</div><div class="r" style="--d:0.65s">Critério 2: confiabilidade e cobertura da fonte (NF-e pesa só 0,05)</div><div class="r" style="--d:0.80s">Julgamento apoiado na literatura, sem calibração com casos confirmados</div></div>
+    <aside class="notes">Os pesos somam um.
+
+E a ordem de importância segue dois critérios.
+
+Primeiro: a proximidade do sinal com o objeto da contratação.
+
+Preço, competição e concentração descrevem como o contrato foi formado. Por isso, pesam mais.
+
+Segundo: a confiabilidade e a cobertura da fonte.
+
+Execução e ritmo dependem de cruzamentos.
+
+Aditivos e sanção só existem quando há uma ocorrência.
+
+E notas fiscais, que dependem de dados quase inexistentes, têm o menor peso.
+
+Os valores são um julgamento fundamentado.
+
+Não foram estimados com casos confirmados.
+
+A sensibilidade a esses pesos está analisada no trabalho.</aside>
+  </section>
+
+  <section class="slide" data-title="A nota pode cair?" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:64px">A nota pode cair quando entra uma dimensão?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">Sim. A média é renormalizada: dimensão nova abaixo da média reduz a nota</div><div class="r" style="--d:0.50s">No 82/2024, a nota 71,9 de 03/11 cairia para 64,82 com uma sanção de 28</div><div class="r" style="--d:0.65s">Em Ijuí, cai em 51,7% dos processos com aditivos e em 46,9% dos 32 com sanção</div><div class="r" style="--d:0.80s">C1 a C4 e o Modelo D foram medidos e não adotados. Nenhum dos 32 com sanção chega a 70</div></div>
+    <aside class="notes">Essa é uma limitação que o artigo declara.
+
+A nota é uma média das dimensões calculadas, com os pesos reajustados.
+
+Se entra uma dimensão com escore abaixo da média atual, a nota cai.
+
+No pregão oitenta e dois, a nota de três de novembro, setenta e um vírgula nove, cairia para sessenta e quatro vírgula oitenta e dois se uma sanção de vinte e oito passasse a ser calculada.
+
+Em Ijuí, isso acontece em cinquenta e um vírgula sete por cento dos processos com aditivos calculados.
+
+E em quarenta e seis vírgula nove por cento dos trinta e dois com sanção.
+
+Nenhum desses trinta e dois chega a setenta.
+
+Para sanção, isso é indesejável: uma decisão adversa não deveria reduzir a atipicidade.
+
+Eu medi alternativas, de C1 a C4, e o Modelo D. Não adotei nenhuma. A escolha depende da revisão humana.</aside>
+  </section>
+
+  <section class="slide" data-title="Por que MAD e não desvio padrão?" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Por que MAD e não desvio padrão?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">Robusto a valores extremos (Leys et al., 2013)</div><div class="r" style="--d:0.50s">Escore z robusto sobre o log do preço; teto de 100 em 3,5 desvios</div><div class="r" style="--d:0.65s">MAD igual a zero não atribui 100 automaticamente</div><div class="r" style="--d:0.80s">Amostra mínima: 5 observações, 3 processos e 2 fornecedores</div></div>
+    <aside class="notes">Preços em compras públicas têm cauda longa.
+
+O desvio padrão é inflado pelos valores extremos.
+
+E esconde justamente o que eu quero detectar.
+
+O desvio absoluto mediano é robusto.
+
+Eu uso o escore z robusto, sobre o logaritmo do preço.
+
+Três e meio desvios já chegam ao teto de cem.
+
+Se o desvio é zero, não há dispersão para medir. E o sistema não dá cem automaticamente.
+
+E a amostra de comparação precisa de uma diversidade mínima.
+
+Cinco observações. Três processos. Dois fornecedores distintos.</aside>
+  </section>
+
+  <section class="slide" data-title="Limite do índice de concentração (HHI)" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Qual o limite do índice de concentração?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">HHI calculado por natureza ou categoria de despesa</div><div class="r" style="--d:0.50s">Sobre toda a base carregada, sem separar município nem ano</div><div class="r" style="--d:0.65s">Mercados naturalmente concentrados dão nota alta sem nada de incomum</div><div class="r" style="--d:0.80s">Atenuado por participação do vencedor e sinais cadastrais, mas não eliminado</div></div>
+    <aside class="notes">Essa é uma ameaça à validade que eu declaro.
+
+O índice de concentração é calculado por categoria de despesa.
+
+Sobre toda a base. Sem separar município nem ano.
+
+Então, em mercados naturalmente concentrados, a nota fica alta.
+
+Sem que o processo tenha algo de incomum.
+
+A participação do vencedor e os sinais cadastrais atenuam.
+
+Mas não eliminam.</aside>
+  </section>
+
+  <section class="slide" data-title="Uso de IA no trabalho" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Como a IA foi usada?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">Assistente de IA generativa como apoio ao desenvolvimento e à redação, declarado no artigo</div><div class="r" style="--d:0.50s">No sistema, o plano é por regras. O LLM só redige, e só com o Ollama ligado</div><div class="r" style="--d:0.65s">Nunca calcula indicadores, não planeja e não acessa o banco</div><div class="r" style="--d:0.80s">O padrão é o Stub. Os 200 casos foram medidos sem modelo no planejamento</div></div>
+    <aside class="notes">O uso de IA tem duas partes. E eu declaro as duas.
+
+No desenvolvimento do trabalho, usei um assistente de IA generativa como apoio.
+
+Isso está declarado no artigo.
+
+Dentro do sistema, o plano é por regras.
+
+O modelo de linguagem só redige, e só se o operador ligar o Ollama.
+
+O padrão do repositório é o Stub, sem modelo.
+
+Ele nunca calcula indicadores. Não planeja. E não acessa o banco.
+
+Os duzentos casos foram medidos sem modelo no planejamento.</aside>
+  </section>
+
+  <section class="slide" data-title="Reprodutibilidade" data-part="A" data-sec="0">
+    <div class="kicker r">Apêndice · pergunta prevista</div>
+    <h2 class="r" style="--d:.1s; font-size:72px">Dá para reproduzir o estudo?</h2>
+    <div class="steps compact"><div class="r" style="--d:0.35s">Código, configuração dos escores e conjuntos de avaliação no repositório</div><div class="r" style="--d:0.50s">Configuração versionada (tcc-1.2); amostra com semente fixa 20261001</div><div class="r" style="--d:0.65s">docker compose up: migrations, seed e analytics</div><div class="r" style="--d:0.80s">CI no GitHub Actions: testes, lint, scan e smoke da stack</div></div><div class="r fade" style="--d:1.3s; margin-top:28px"><span class="tag">github.com/IgorPaslauski/IrisPublica</span></div>
+    <aside class="notes">Sim, dá para reproduzir.
+
+O código, a configuração das notas e os conjuntos de avaliação estão no repositório.
+
+GitHub, Igor Paslauski, Iris Publica.
+
+A configuração é versionada.
+
+A amostra de validação usa uma semente fixa.
+
+Com um docker compose up, sobem o banco, a API, o serviço de análise e o painel.
+
+E a integração contínua roda testes, lint, varredura de dependências e um teste de fumaça.</aside>
+  </section>
+
+  <section class="slide" data-title="Referências" data-part="A" data-sec="0">
+    <div class="kicker r">Referências selecionadas</div>
+    <div class="refs r" style="--d:.2s; margin-top:20px">
+      <p><b>Fazekas, Tóth &amp; King (2016).</b> An objective corruption risk index using public procurement data.</p>
+      <p><b>Fazekas &amp; Kocsis (2020).</b> Uncovering high-level corruption: cross-national objective corruption risk indicators using public procurement data.</p>
+      <p><b>Gallego, Rivero &amp; Martínez (2021).</b> Preventing rather than punishing: an early warning model of malfeasance in public procurement.</p>
+      <p><b>Yu et al. (2018).</b> Spider: a large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-SQL task.</p>
+      <p><b>Lewis et al. (2020).</b> Retrieval-augmented generation for knowledge-intensive NLP tasks.</p>
+      <p><b>Leys et al. (2013).</b> Detecting outliers: do not use standard deviation around the mean, use absolute deviation around the median.</p>
+      <p><b>Hirschman (1964).</b> The paternity of an index.</p>
+      <p><b>Brasil.</b> Lei 12.527/2011 (LAI) · Lei 14.133/2021 (Licitações) · Lei 13.709/2018 (LGPD).</p>
+      <p><b>TCE-RS (2026).</b> Dados abertos do TCE-RS.</p>
+      <p><b>Open Knowledge Brasil.</b> Operação Serenata de Amor.</p>
+    </div>
+    <aside class="notes">Esse slide é de apoio.
+
+As referências completas, em ABNT, estão no trabalho escrito.</aside>
+  </section>
+
+</main>
+
+<div id="nav"><button id="prev" aria-label="Anterior"></button><button id="next" aria-label="Próximo"></button></div>
+<div id="part"></div>
+<div id="brand"><img src="assets/favicon.png" alt="">Íris Pública</div>
+<div id="counter"></div>
+<div id="tools"><button id="styleBtn" title="Alternar estilo (T)">Estilo: Sistema</button><button id="vidBtn" hidden style="display:none" title="Vídeo de demonstração (V)">Vídeo</button><button id="idxBtn" title="Índice (G)">Índice</button><button id="presBtn" title="Modo apresentador (P)">Apresentador</button><button id="modeBtn" title="Claro / escuro (D)">Modo escuro</button></div>
+<div id="vid"><video id="vidEl" controls preload="none"></video><button id="vidClose" aria-label="Fechar">Fechar (Esc)</button></div>
+<div id="index"><h4>Índice · clique para ir ao slide</h4><div class="gridx"></div></div>
+<div id="hint">← → navegar (alguns slides revelam passo a passo) · F tela cheia · G índice · P apresentador</div>
+
+<script src="app.js"></script>
+</body>
+</html>

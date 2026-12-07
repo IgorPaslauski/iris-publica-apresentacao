@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentador — Íris Pública</title>
+<style>
+  @font-face { font-family: "Public Sans"; font-weight: 400; src: url(assets/fonts/public-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-weight: 700; src: url(assets/fonts/public-sans-latin-700-normal.woff2) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Public Sans", "Segoe UI", system-ui, sans-serif; background: #0b0d12; color: #f2f4f8; display: grid; grid-template-rows: auto 1fr auto; }
+  header { display: flex; align-items: center; gap: 28px; padding: 18px 28px; border-bottom: 1px solid #232733; }
+  .count { font-size: 15px; letter-spacing: .12em; color: #8c94a6; text-transform: uppercase; }
+  .count b { color: #fff; font-size: 22px; letter-spacing: 0; margin-left: 6px; }
+  .timer { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .clock { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .clock.warn { color: #f5b942; } .clock.over { color: #ff6b6b; }
+  .pace { font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid #323848; color: #8c94a6; min-width: 150px; text-align: center; }
+  .pace.ok { color: #3ecfa8; border-color: #1f6f5c; } .pace.late { color: #ff8a5c; border-color: #8a3a1c; } .pace.early { color: #7d8cff; border-color: #3a3f8a; }
+  .bar { width: 160px; height: 6px; background: #232733; border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #7d8cff; transition: width .4s; }
+  button { font: 600 14px/1 "Public Sans", sans-serif; padding: 10px 16px; border-radius: 999px; border: 1px solid #323848; background: #151925; color: #f2f4f8; cursor: pointer; }
+  button:hover { background: #1f2535; }
+  button.primary { background: #4338ca; border-color: #4338ca; }
+  input { width: 56px; padding: 9px 8px; background: #151925; border: 1px solid #323848; border-radius: 8px; color: #fff; font: 600 14px "Public Sans", sans-serif; text-align: center; }
+  main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; padding: 26px 28px; min-height: 0; }
+  .now h1 { font-size: 34px; letter-spacing: -.02em; margin-bottom: 18px; }
+  .notes { font-size: var(--fs, 34px); line-height: 1.7; color: #f2f4f8; overflow: auto; max-height: calc(100vh - 230px); padding-right: 16px; white-space: pre-wrap; scroll-behavior: smooth; }
+  .notes { scrollbar-width: thin; }
+  .side { border-left: 1px solid #232733; padding-left: 28px; overflow: auto; }
+  .side h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8c94a6; margin-bottom: 10px; }
+  .side h2 { font-size: 24px; margin-bottom: 12px; }
+  .side p { white-space: pre-line; font-size: 17px; line-height: 1.5; color: #9aa2b5; }
+  footer { display: flex; gap: 12px; padding: 16px 28px; border-top: 1px solid #232733; align-items: center; }
+  footer .hint { margin-left: auto; font-size: 13px; color: #6f7788; }
+  .wait { margin: auto; text-align: center; color: #8c94a6; font-size: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="count">Slide <b id="num">–</b> <span id="tot"></span></div>
+  <div class="count" id="partn"></div>
+  <div class="timer">
+    <span class="count">Meta (min)</span><input id="target" type="number" min="1" max="180" value="22">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="pace" id="pace"></div>
+    <div class="clock" id="clock">00:00</div>
+    <button id="tgl" class="primary">Iniciar</button>
+    <button id="rst">Zerar</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wait" id="wait">Aguardando a janela da apresentação…<br><small>Abra pelo botão "Apresentador" ou tecla P na apresentação.</small></div>
+</main>
+<footer>
+  <button id="prev">← Anterior</button>
+  <button id="next" class="primary">Próximo →</button>
+  <button id="fmin" title="Diminuir fonte (-)">A−</button><button id="fplus" title="Aumentar fonte (+)">A+</button>
+  <span class="hint">Setas navegam · + e − mudam o tamanho do texto · notas só nesta janela.</span>
+</footer>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const opener = window.opener;
+  const send = m => { try { opener && opener.postMessage(m, '*'); } catch (e) {} };
+  let running = false, elapsed = 0, last = 0;
+
+  let lastState = null;
+  function render(s) {
+    lastState = s;
+    document.getElementById('partn').textContent = s.part ? s.part : '';
+    $('main').innerHTML = '<section class="now"><h1></h1><div class="notes"></div></section><aside class="side"><h3>Próximo</h3><h2></h2><p></p></aside>';
+    $('main').querySelector('h1').textContent = s.title;
+    $('main').querySelector('.notes').textContent = s.notes || '(sem notas)';
+    $('main').querySelector('.side h2').textContent = s.nextTitle || 'Fim da apresentação';
+    $('main').querySelector('.side p').textContent = s.nextNotes ? s.nextNotes.slice(0, 220) + (s.nextNotes.length > 220 ? '…' : '') : '';
+    $('num').textContent = String(s.cur + 1).padStart(2, '0');
+    $('tot').textContent = '/ ' + String(s.total).padStart(2, '0');
+  }
+  window.addEventListener('message', e => { if (e.data && e.data.type === 'state') render(e.data); });
+  send({ type: 'ready' });
+
+  const fmt = ms => { const t = Math.floor(ms / 1000); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+  function tick() {
+    const now = Date.now();
+    if (running) { elapsed += now - last; }
+    last = now;
+    const target = Math.max(1, parseInt($('target').value || '20', 10)) * 60000;
+    $('clock').textContent = fmt(elapsed);
+    $('clock').className = 'clock' + (elapsed > target ? ' over' : elapsed > target * 0.9 ? ' warn' : '');
+    $('prog').style.width = Math.min(100, elapsed / target * 100) + '%';
+    const pc = $('pace');
+    if (lastState && lastState.planTotal && elapsed > 5000) {
+      const expected = lastState.planStart * 1000 * (target / (lastState.planTotal * 1000));
+      const d = Math.round((elapsed - expected) / 1000);
+      const f = s => Math.floor(Math.abs(s) / 60) + ':' + String(Math.abs(s) % 60).padStart(2, '0');
+      if (Math.abs(d) <= 20) { pc.textContent = 'No ritmo'; pc.className = 'pace ok'; }
+      else if (d > 0) { pc.textContent = 'Atrasado ' + f(d); pc.className = 'pace late'; }
+      else { pc.textContent = 'Adiantado ' + f(d); pc.className = 'pace early'; }
+    } else { pc.textContent = 'Ritmo: inicie o cronômetro'; pc.className = 'pace'; }
+  }
+  setInterval(tick, 250);
+  $('tgl').onclick = () => { running = !running; last = Date.now(); $('tgl').textContent = running ? 'Pausar' : 'Retomar'; };
+  $('rst').onclick = () => { running = false; elapsed = 0; $('tgl').textContent = 'Iniciar'; tick(); };
+
+  // tamanho do texto (teleprompter)
+  let fs = 34;
+  try { fs = parseInt(localStorage.getItem('iris-fs') || '34', 10) || 34; } catch (e) {}
+  const setFs = v => { fs = Math.max(22, Math.min(72, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('iris-fs', fs); } catch (e) {} };
+  setFs(fs);
+  $('fplus').onclick = () => setFs(fs + 4);
+  $('fmin').onclick = () => setFs(fs - 4);
+  $('next').onclick = () => send({ type: 'next' });
+  $('prev').onclick = () => send({ type: 'prev' });
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === '+' || e.key === '=') { setFs(fs + 4); return; }
+    if (e.key === '-' || e.key === '_') { setFs(fs - 4); return; }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); send({ type: 'next' }); if (!running && elapsed === 0) $('tgl').click(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); send({ type: 'prev' }); }
+  });
+})();
+</script>
+</body>
+</html>

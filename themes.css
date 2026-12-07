@@ -1,0 +1,182 @@
+/* ============================================================
+   Skin "Sistema": tipografia e cores do dashboard do Íris Pública
+   Public Sans · índigo #4338ca · fundo liso · linhas finas
+   (tokens espelham src/frontend/src/styles.css)
+   ============================================================ */
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url(assets/fonts/public-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 600; src: url(assets/fonts/public-sans-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 700; src: url(assets/fonts/public-sans-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 800; src: url(assets/fonts/public-sans-latin-800-normal.woff2) format("woff2"); font-display: swap; }
+
+/* ícones */
+.ic { display: inline-block; width: 1em; height: 1em; color: var(--brand, var(--teal)); }
+.ic svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* ---------- skin "Sistema" (ativa com body.sys) ---------- */
+body.sys {
+  --bg: #ffffff; --surface: #f2f2f2; --text: #000000; --muted: #5e5e5e; --line: #e0e0e0;
+  --brand: #4338ca; --brand-soft: #eeedfb;
+  --high: #c2410c; --medium: #8a5a1c; --low: #007a60;
+  --blue: var(--brand); --teal: var(--brand); --amber: var(--medium); --red: var(--high);
+  --card: var(--surface); --grad: var(--brand);
+  --shot-sh: 0 30px 60px -30px rgba(0, 0, 0, .3);
+  --s1: #4338ca; --s2: #5f57d8; --s3: #8a84e6; --s4: #b9b5f0;
+  --s5: #007a60; --s6: #2f9a82; --s7: #74bfae; --s8: #b6dcd2;
+  font-family: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg); color: var(--text);
+}
+body.sys[data-mode="dark"] {
+  --bg: #000000; --surface: #121212; --text: #ffffff; --muted: #a3a3a3; --line: #262626;
+  --brand: #a5b0ff; --brand-soft: #15163a;
+  --high: #ff8a5c; --medium: #e0b061; --low: #3ecfa8;
+  --shot-sh: 0 0 0 1px #262626;
+  --s1: #a5b0ff; --s2: #8d98f2; --s3: #6f79d8; --s4: #4f58b5;
+  --s5: #3ecfa8; --s6: #2fa98a; --s7: #23806a; --s8: #1a5a4b;
+}
+body.sys .bg { background: var(--bg); }
+body.sys .orb.a { background: var(--brand); opacity: .16; }
+body.sys .orb.b { background: var(--low); opacity: .13; }
+body.sys .orb.c { background: var(--brand); opacity: .12; }
+body.sys[data-mode="dark"] .orb.a { opacity: .30; }
+body.sys[data-mode="dark"] .orb.b { opacity: .22; }
+body.sys[data-mode="dark"] .orb.c { opacity: .20; }
+body.sys #net { opacity: .9; }
+body.sys h1,
+body.sys h2,
+body.sys h3 { font-weight: 700; letter-spacing: -0.035em; }
+body.sys .grad { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--brand); }
+body.sys .kicker { color: var(--brand); font-size: 24px; font-weight: 700; letter-spacing: .14em; }
+body.sys p.lead,
+body.sys .muted,
+body.sys .small,
+body.sys .stat .lbl,
+body.sys .node span,
+body.sys .src span,
+body.sys .pillar p,
+body.sys .feat p,
+body.sys .status span,
+body.sys .ratio { color: var(--muted); }
+body.sys .stat .big,
+body.sys .pillar .num,
+body.sys .gauge .val b,
+body.sys .ring .n b { font-weight: 700; letter-spacing: -0.04em; }
+body.sys .ratio b { font-weight: 700; }
+body.sys .card,
+body.sys .node,
+body.sys .steps div { background: var(--surface); border: 0; border-radius: 6px; backdrop-filter: none; box-shadow: none; }
+body.sys .node { border: 1px solid var(--line); background: transparent; }
+body.sys .node.hl { border: 2px solid var(--brand); box-shadow: none; background: var(--brand-soft); }
+body.sys .steps div { border-left: 4px solid var(--brand); border-radius: 0 6px 6px 0; }
+body.sys .tag,
+body.sys .chip { border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: none; }
+body.sys .chip { color: var(--text); }
+body.sys .chip.ok { color: var(--low); border-color: var(--low); background: none; }
+body.sys .chip.warn { color: var(--medium); border-color: var(--medium); background: none; }
+body.sys .link { background: var(--line); }
+body.sys .link::after { background: var(--brand); }
+body.sys .logo-pill { background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
+body.sys .logo-pill img { mix-blend-mode: multiply; }
+body.sys[data-mode="dark"] .logo-pill { background: #fff; padding: 26px 40px; border-radius: 6px; }
+body.sys[data-mode="dark"] .logo-pill img { mix-blend-mode: normal; }
+body.sys .track { background: var(--surface); }
+body.sys .fill.s { background: var(--brand); }
+body.sys .fill.m { background: var(--high); }
+body.sys .dim.off .track { background: repeating-linear-gradient(45deg, var(--line) 0 10px, transparent 10px 20px); }
+body.sys .gauge .bgp,
+body.sys .ring .t { stroke: var(--surface); }
+body.sys #gg stop:nth-child(1) { stop-color: var(--low); }
+body.sys #gg stop:nth-child(2) { stop-color: var(--medium); }
+body.sys #gg stop:nth-child(3) { stop-color: var(--high); }
+body.sys #rg stop { stop-color: var(--brand); }
+body.sys .ring circle { stroke-linecap: butt; }
+body.sys .gauge .val > span { color: var(--medium); }
+body.sys .strike { color: var(--muted); }
+body.sys .strike::after { background: var(--high); }
+body.sys .c1 { background: var(--s1); }
+body.sys .c2 { background: var(--s2); }
+body.sys .c3 { background: var(--s3); }
+body.sys .c4 { background: var(--s4); }
+body.sys .c5 { background: var(--s5); }
+body.sys .c6 { background: var(--s6); }
+body.sys .c7 { background: var(--s7); }
+body.sys .c8 { background: var(--s8); }
+body.sys .seg { color: #fff; border-radius: 3px; }
+body.sys .seg.c3,
+body.sys .seg.c4,
+body.sys .seg.c7,
+body.sys .seg.c8 { color: #0b0b2a; }
+body.sys[data-mode="dark"] .seg { color: #000; }
+body.sys[data-mode="dark"] .seg.c3,
+body.sys[data-mode="dark"] .seg.c4,
+body.sys[data-mode="dark"] .seg.c6,
+body.sys[data-mode="dark"] .seg.c7,
+body.sys[data-mode="dark"] .seg.c8 { color: #fff; }
+body.sys .status code { color: var(--brand); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+body.sys .checks div::before { background: var(--brand-soft); color: var(--brand); }
+body.sys .deny i { background: transparent; border: 2px solid var(--high); color: var(--high); border-radius: 50%; }
+body.sys .allow i { background: transparent !important; border-color: var(--low) !important; color: var(--low) !important; }
+body.sys .shot { background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shot-sh); }
+body.sys .shot .bar { background: var(--surface); }
+body.sys .shot .bar i,
+body.sys .shot .bar i:nth-child(2),
+body.sys .shot .bar i:nth-child(3) { background: #cfcfcf; }
+body.sys .shot .bar em { background: var(--line); color: var(--muted); }
+body.sys .shot.tilt,
+body.sys .shot.tilt2 { transform: none; }
+body.sys .slide.active .shot.tilt,
+body.sys .slide.active .shot.tilt2 { animation: rise 0.9s var(--ease) both; }
+body.sys #brand,
+body.sys #counter { color: var(--muted); }
+body.sys #hint { background: var(--text); color: var(--bg); border: 0; }
+
+/* ---------- botões de estilo ---------- */
+#tools { position: fixed; top: 24px; right: 28px; z-index: 20; display: flex; gap: 10px; transition: opacity .4s; }
+body.idle #tools { opacity: 0; pointer-events: none; }
+#tools button { font: 600 15px/1 "Public Sans", "Inter", sans-serif; letter-spacing: .02em; padding: 11px 18px; border-radius: 999px; cursor: pointer;
+  background: rgba(10, 18, 36, .72); color: #fff; border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(8px); }
+#tools button:hover { background: rgba(10, 18, 36, .92); }
+#tools button:focus, #tools button:focus-visible { outline: none; }
+body:not(.sys) #modeBtn { display: none; }
+#themeTag { position: fixed; top: 76px; right: 28px; z-index: 20; padding: 10px 20px; border-radius: 999px; font: 600 15px/1 "Public Sans", "Inter", sans-serif; background: rgba(10, 18, 36, .85); color: #fff; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#themeTag.show { opacity: 1; }
+
+body.sys .pill.ok { color: var(--low); }
+body.sys .tl .dot { background: var(--bg); border-color: var(--brand); color: var(--brand); }
+body.sys .rel, body.sys .vcard, body.sys .obj { background: var(--surface); }
+#tools button { white-space: nowrap; }
+
+body.sys .conf .c1 { background: color-mix(in srgb, var(--brand) 18%, transparent); }
+body.sys .conf .c2 { background: color-mix(in srgb, var(--brand) 38%, transparent); }
+body.sys .conf .c3 { background: color-mix(in srgb, var(--brand) 62%, transparent); }
+body.sys .conf .c4 { background: var(--brand); }
+body.sys .conf .c4 b, body.sys .conf .c4 span { color: var(--bg); }
+body.sys .orow { background: var(--surface); }
+body.sys .mrow .tick, body.sys .conf .mark { background: var(--text); }
+
+/* estados de funcionalidade (implementado / experimental / planejado) */
+.pill.exp { color: var(--amber); }
+.pill.plan { color: var(--muted); }
+body.sys .pill.exp { color: var(--brand); }
+body.sys .pill.plan { color: var(--muted); }
+.mtable.wide .mrow { grid-template-columns: 520px 1fr 200px; }
+.mrow b { white-space: nowrap; }
+
+/* assinatura discreta no canto inferior esquerdo: Íris + UNIJUÍ + autor (aparece também no PDF) */
+#brand { display: none !important; }
+.slide::before {
+  content: ""; position: absolute; left: 48px; bottom: 12px; width: 104px; height: 40px; pointer-events: none; z-index: 5;
+  background: url("assets/favicon.png") left center / 34px 34px no-repeat,
+              url("assets/logo-unijui.png") right center / 44px 40px no-repeat;
+}
+.slide::after {
+  content: "Ígor Paslauski Pedroso de Oliveira"; position: absolute; left: 168px; bottom: 12px;
+  line-height: 40px; white-space: nowrap; font-size: 18px; font-weight: 600; color: var(--muted); opacity: .8;
+  pointer-events: none; z-index: 5;
+}
+body:not(.sys) .slide::before, body.sys[data-mode="dark"] .slide::before {
+  background-image: url("assets/favicon.png"), url("assets/logo-unijui-branca.png");
+}
+
+/* seletores do topo ocultos (os atalhos de teclado continuam: F, G, P, V, T, D) */
+#tools { display: none !important; }
+#hint { display: none !important; }
