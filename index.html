@@ -995,12 +995,19 @@ Mas o que, de fato, está pronto?</aside>
 
   <section class="slide" data-title="Implementado, experimental e planejado" data-part="4" data-sec="40">
     <div class="kicker r">Estado real do sistema</div>
-    <h2 class="r" style="--d:.1s">O que existe, o que é <span class="grad">experimento</span></h2>
-    <div class="grid g3" style="margin-top:36px; gap:24px">
-      <div class="card vcard r" style="--d:.4s"><span class="pill ok">implementado</span><p style="font-size:26px; line-height:1.55">Ingestão de 10 famílias do TCE-RS, PNCP, CGU e Receita<br>Modelo B · 8 dimensões · tcc-1.2<br>Painel, ficha do processo e do fornecedor<br>Grafo com proveniência<br>Processos semelhantes (vetores em quase toda a amostra de Ijuí)<br>Assistente com plano por regras<br>Cinco alertas de padrão</p></div>
-      <div class="card vcard r" style="--d:.6s"><span class="pill exp">experimental</span><p style="font-size:26px; line-height:1.55">Modelo D: atipicidade, alertas e cobertura<br>Agregadores C1 a C4<br>Busca por texto livre (depende de provedor de embeddings)<br>Redação por LLM, com Ollama opcional<br>Reconciliação do SIAPC, em modo sombra</p></div>
-      <div class="card vcard r" style="--d:.8s"><span class="pill plan">planejado</span><p style="font-size:26px; line-height:1.55">Revisão humana: piloto de 40 e amostra de 150<br>Calibração de pesos com casos rotulados<br>Recalibrar a busca com os vetores reais<br>Outros municípios gaúchos<br>LLM planejando a consulta: critérios não atingidos, fora do código</p></div>
+    <h2 class="r" style="--d:.1s">O que está <span class="grad">pronto</span> e o que não está</h2>
+    <div class="readiness">
+      <div class="r" style="--d:0.4s"><span class="pill ok">implementado</span>
+        <ul><li>Ingestão das fontes</li><li>Nota em 8 dimensões</li><li>Painel e fichas</li><li>Grafo e processos semelhantes</li><li>Assistente por regras</li></ul>
+      </div>
+      <div class="r" style="--d:0.6s"><span class="pill exp">experimental</span>
+        <ul><li>Outros modelos (C1 a C4 e D)</li><li>Busca por texto livre</li><li>Redação por LLM</li><li>Reconciliação financeira (SIAPC)</li></ul>
+      </div>
+      <div class="r" style="--d:0.8s"><span class="pill plan">planejado</span>
+        <ul><li>Revisão humana</li><li>Calibrar os pesos</li><li>Outros municípios</li><li>LLM planejando a consulta</li></ul>
+      </div>
     </div>
+    <p class="lead r" style="--d:1.2s; margin-top:50px; font-size:32px">Implementado quer dizer presente e testado, <b style="color:var(--text)">não validado como detector de irregularidades</b>.</p>
     <aside class="notes">Aqui, eu separo o que existe do que é experimento e do que é plano.
 
 Implementado: a ingestão, o modelo B com oito dimensões, o painel, as fichas, o grafo, os processos semelhantes, o assistente com plano por regras e os cinco alertas.
@@ -1012,6 +1019,8 @@ Experimental: o modelo D, os agregadores C1 a C4, a busca por texto livre, a red
 Planejado: a revisão humana, a calibração dos pesos, a recalibração da busca com vetores reais, outros municípios, e um modelo que planeje a consulta.
 
 Esse último não está no código. Os critérios não foram atingidos.
+
+Se perguntarem pelos detalhes: são dez famílias de dados do TCE-RS, mais PNCP, CGU e Receita. O modelo é a versão tcc um ponto dois. O grafo mostra a origem de cada ligação. A redação por modelo usa Ollama, opcional. A reconciliação roda em modo sombra. E a revisão humana prevê um piloto de quarenta e uma amostra de cento e cinquenta.
 
 Agora, ética e ameaças à validade.</aside>
   </section>
