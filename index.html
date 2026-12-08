@@ -237,10 +237,10 @@ E o código está no repositório. Então, qualquer pessoa pode reproduzir.
 Vamos à arquitetura.</aside>
   </section>
 
-  <section class="slide" data-title="Arquitetura" data-part="2" data-sec="30">
+  <section class="slide" data-title="Arquitetura" data-part="2" data-sec="72">
     <div class="kicker r">Arquitetura</div>
     <h2 class="r" style="--d:.1s">Do dado bruto ao painel</h2>
-    <div class="flow">
+    <div class="flow" style="margin-top:50px">
       <div class="node r pop" style="--d:.4s"><div class="ico"><i class="ic" data-ic="globe"></i></div><b>Fontes</b><span>TCE · PNCP · RFB · CGU</span></div>
       <div class="link r fade" style="--d:.6s"></div>
       <div class="node hl r pop" style="--d:.7s"><div class="ico"><i class="ic" data-ic="db"></i></div><b>PostgreSQL</b><span>registro bruto · pgvector</span></div>
@@ -251,7 +251,15 @@ Vamos à arquitetura.</aside>
       <div class="link r fade" style="--d:1.5s"></div>
       <div class="node r pop" style="--d:1.6s"><div class="ico"><i class="ic" data-ic="chart"></i></div><b>Painel</b><span>React · ECharts</span></div>
     </div>
-  
+    <div class="kicker r" style="--d:1.9s; margin-top:60px">Pipeline de ingestão</div>
+    <div class="ingest">
+      <div class="r" style="--d:2s"><b>Download</b><span>cache em disco · arquivo .part atômico</span></div>
+      <div class="r" style="--d:2.15s"><b>Leitura em fluxo</b><span>retry com espera exponencial</span></div>
+      <div class="r" style="--d:2.3s"><b>Registro bruto</b><span>source_records · jsonb + hash</span></div>
+      <div class="r" style="--d:2.45s"><b>Carga em lote</b><span>COPY de 10.000 · staging · upsert</span></div>
+      <div class="r" style="--d:2.6s"><b>Projeção</b><span>processos · itens · empenhos · pagamentos</span></div>
+    </div>
+    <p class="small r" style="--d:2.8s; margin-top:24px">PNCP, obras, BrasilAPI e CGU entram por API, no mesmo registro bruto. O hash do conteúdo permite reimportar sem duplicar.</p>
     <aside class="notes">A arquitetura é um fluxo simples.
 
 Os dados chegam das fontes.
@@ -274,25 +282,9 @@ E o painel, feito em React, só exibe.
 
 O painel não calcula nada.
 
-E como os dados entram nessa base?</aside>
-  </section>
+E como os dados entram nessa base?
 
-  <section class="slide" data-title="Pipeline de ingestão" data-part="2" data-sec="42">
-    <div class="kicker r">Engenharia de dados</div>
-    <h2 class="r" style="--d:.1s">Pipeline de <span class="grad">ingestão</span></h2>
-    <div class="flow" style="margin-top:46px">
-      <div class="node r pop" style="--d:.4s"><div class="ico"><i class="ic" data-ic="globe"></i></div><b>Download</b><span>cache em disco · arquivo .part atômico</span></div>
-      <div class="link r fade" style="--d:.55s"></div>
-      <div class="node r pop" style="--d:.65s"><div class="ico"><i class="ic" data-ic="doc"></i></div><b>Leitura em fluxo</b><span>retry com espera exponencial</span></div>
-      <div class="link r fade" style="--d:.8s"></div>
-      <div class="node hl r pop" style="--d:.9s"><div class="ico"><i class="ic" data-ic="db"></i></div><b>Registro bruto</b><span>source_records · jsonb + hash</span></div>
-      <div class="link r fade" style="--d:1.05s"></div>
-      <div class="node r pop" style="--d:1.15s"><div class="ico"><i class="ic" data-ic="gear"></i></div><b>Carga em lote</b><span>COPY de 10.000 · staging · upsert</span></div>
-      <div class="link r fade" style="--d:1.3s"></div>
-      <div class="node r pop" style="--d:1.4s"><div class="ico"><i class="ic" data-ic="layers"></i></div><b>Projeção</b><span>processos · itens · empenhos · pagamentos</span></div>
-    </div>
-    <p class="small r" style="--d:2s; margin-top:24px">PNCP, obras, BrasilAPI e CGU entram por API, no mesmo registro bruto. O hash do conteúdo permite reimportar sem duplicar.</p>
-    <aside class="notes">Esse é o coração da engenharia de dados.
+Esse é o coração da engenharia de dados.
 
 O download é atômico. O arquivo é gravado como parcial, e só vira definitivo quando termina. Assim, uma queda de rede não deixa arquivo pela metade.
 

@@ -114,6 +114,10 @@ p.lead { font-size: 40px; line-height: 1.35; color: var(--muted); font-weight: 4
 .link { flex: 1; height: 4px; margin: 0 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; }
 .link::after { content: ""; position: absolute; inset: 0; width: 40%; background: var(--grad); border-radius: 2px; animation: run 2s linear infinite; }
 @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.ingest { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 22px; }
+.ingest > div { border-top: 2px solid var(--line); padding-top: 16px; }
+.ingest b { display: block; font-size: 28px; }
+.ingest span { display: block; font-size: 22px; color: var(--muted); margin-top: 6px; }
 
 /* ---------- números ---------- */
 .stat { padding: 50px 44px; }
