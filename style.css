@@ -120,9 +120,6 @@ p.lead { font-size: 40px; line-height: 1.35; color: var(--muted); font-weight: 4
 .dimdef i { grid-row: span 2; border-radius: 4px; }
 .dimdef b { font-size: 32px; }
 .dimdef span { font-size: 25px; color: var(--muted); margin-top: 4px; }
-.readiness { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 50px; }
-.readiness ul { list-style: none; margin-top: 22px; }
-.readiness li { font-size: 30px; line-height: 1.3; padding: 18px 0; border-top: 1px solid var(--line); }
 .ingest { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 22px; }
 .ingest > div { border-top: 2px solid var(--line); padding-top: 16px; }
 .ingest b { display: block; font-size: 28px; }
