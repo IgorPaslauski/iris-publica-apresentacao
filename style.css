@@ -114,6 +114,12 @@ p.lead { font-size: 40px; line-height: 1.35; color: var(--muted); font-weight: 4
 .link { flex: 1; height: 4px; margin: 0 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; }
 .link::after { content: ""; position: absolute; inset: 0; width: 40%; background: var(--grad); border-radius: 2px; animation: run 2s linear infinite; }
 @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.dimdef { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 44px; }
+.dimdef h3 { font-size: 28px; color: var(--muted); margin-bottom: 10px; }
+.dimdef > div > div { display: grid; grid-template-columns: 8px 1fr; column-gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.dimdef i { grid-row: span 2; border-radius: 4px; }
+.dimdef b { font-size: 32px; }
+.dimdef span { font-size: 25px; color: var(--muted); margin-top: 4px; }
 .ingest { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 22px; }
 .ingest > div { border-top: 2px solid var(--line); padding-top: 16px; }
 .ingest b { display: block; font-size: 28px; }
