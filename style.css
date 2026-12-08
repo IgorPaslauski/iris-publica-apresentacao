@@ -45,6 +45,7 @@ body.idle { cursor: none; }
 .slide.center { align-items: center; text-align: center; }
 
 .r { opacity: 0; transform: translateY(36px); }
+.r.fade { transform: none; } /* só esmaece: sem isto ficaria 36px abaixo do lugar */
 .slide.active .r { animation: rise 0.9s var(--ease) both; animation-delay: var(--d, 0s); }
 .slide.out .r { opacity: 1; transform: none; }
 .slide.active .r.pop { animation-name: pop; }
