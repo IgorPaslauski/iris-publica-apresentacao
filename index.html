@@ -805,30 +805,7 @@ A nota diz o quanto o processo foge do padrão. Nesse pregão, sessenta e seis v
 
 A confiança diz o quanto o sistema conseguiu olhar. Aqui foram cinco das oito dimensões, que somam sessenta e sete por cento do peso. Por isso, confiança média.
 
-Então, uma nota alta com confiança baixa é um sinal fraco. Não é conclusão de nada.</aside>
-  </section>
-
-  <section class="slide" data-title="Experimentos entre modelos" data-part="3" data-sec="45">
-    <div class="kicker r">Resultado · Prefeitura de Ijuí</div>
-    <h2 class="r" style="--d:.1s">Ordem geral parecida, <span class="grad">topo diferente</span></h2>
-    <div class="grid g4" style="margin-top:50px; gap:22px">
-      <div class="card stat r" style="--d:.4s"><div class="big grad"><span data-count="0.994" data-dec="3">0</span></div><div class="lbl">menor Spearman ao variar os pesos em ±20% (1.000 sorteios, 4.853 notas)</div></div>
-      <div class="card stat r" style="--d:.55s"><div class="big grad"><span data-count="0.968" data-dec="3">0</span></div><div class="lbl">menor Spearman entre o modelo B (adotado) e os agregadores C1 a C4 (até 0,994)</div></div>
-      <div class="card stat r" style="--d:.7s"><div class="big grad"><span data-count="59.5" data-dec="1">0</span><small>%</small></div><div class="lbl">menor sobreposição do 10% superior entre B e C1 a C4 (até 80,9%)</div></div>
-      <div class="card stat r" style="--d:.85s"><div class="big grad"><span data-count="51.7" data-dec="1">0</span><small>%</small></div><div class="lbl">dos 714 processos com aditivos têm a nota reduzida pela média renormalizada</div></div>
-    </div>
-    <p class="lead r" style="--d:1.6s; margin-top:22px; font-size:30px">Diagnósticos, não validação: a escolha entre eles <b style="color:var(--text)">depende da revisão humana</b>.</p>
-    <aside class="notes">Esse é o resultado dos experimentos entre modelos, na amostra de Ijuí.
-
-Primeiro, a sensibilidade dos pesos. Eu sorteei variações de mais ou menos vinte por cento, mil vezes, sobre as quatro mil, oitocentas e cinquenta e três notas. A correlação de Spearman nunca caiu abaixo de zero vírgula noventa e nove quatro.
-
-Segundo, os agregadores alternativos, C1 a C4. A correlação com o modelo adotado fica entre zero vírgula noventa e seis e zero vírgula noventa e nove. E o grupo dos dez por cento mais altos coincide entre sessenta e oitenta e um por cento.
-
-Terceiro, a auditoria do agregador. Em cinquenta e um vírgula sete por cento dos setecentos e quatorze processos com aditivos, a nota cai com a entrada da dimensão. É a limitação da média renormalizada.
-
-O B é o adotado. Os agregadores, e o Modelo D, experimental, foram medidos e não foram adotados.
-
-E isso não é validação. É diagnóstico. Quem decide é a revisão humana, que ainda não foi feita.
+Então, uma nota alta com confiança baixa é um sinal fraco. Não é conclusão de nada.
 
 Agora, a consulta em linguagem natural.</aside>
   </section>
@@ -1047,7 +1024,7 @@ E o que fica para o futuro?</aside>
     <h2 class="r" style="--d:.1s">O que vem <span class="grad">depois</span></h2>
     <div class="steps tight">
       <div class="r" style="--d:.35s">Executar a revisão manual, a partir do piloto de 40, e medir a concordância</div>
-      <div class="r" style="--d:.48s">Decidir entre os modelos B, D e C2 — o D é experimental e não foi adotado</div>
+      <div class="r" style="--d:.48s">Decidir se o cálculo da nota muda — as alternativas foram medidas e não adotadas</div>
       <div class="r" style="--d:.61s">Calibrar pesos e limiares com casos rotulados por órgãos de controle</div>
       <div class="r" style="--d:.74s">Expandir a validação para outros municípios gaúchos</div>
       <div class="r" style="--d:.87s">Integrar a reconciliação do SIAPC (hoje em modo sombra)</div>
@@ -1057,7 +1034,7 @@ E o que fica para o futuro?</aside>
 
 Primeiro: executar a revisão manual, a começar pelo piloto de quarenta, e medir a concordância entre os revisores.
 
-Segundo: decidir entre os modelos B, D e C2. O Modelo D separa atipicidade, alertas e cobertura. Foi medido. Não foi adotado.
+Segundo: decidir se o cálculo da nota muda. Eu medi alternativas, mas não adotei nenhuma, porque falta a revisão humana.
 
 Terceiro: calibrar os pesos com casos classificados por órgãos de controle.
 
